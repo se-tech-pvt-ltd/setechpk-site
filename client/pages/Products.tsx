@@ -29,7 +29,7 @@ export default function Products() {
           {/* SET CRM */}
           <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div className="order-2 lg:order-1">
-              <div className="relative rounded-xl overflow-hidden shadow-xl border bg-slate-900 aspect-video group">
+              <div className="relative rounded-xl overflow-hidden shadow-xl border border-slate-200 bg-white aspect-video group">
                 <img
                   src="/crm/dashboard.webp"
                   alt="SetCRM live operations dashboard"
@@ -97,19 +97,11 @@ export default function Products() {
               </div>
             </div>
             <div>
-              <div className="relative rounded-xl overflow-hidden shadow-xl border bg-slate-900 aspect-video flex items-center justify-center group">
-                <div className="absolute inset-0 bg-gradient-to-br from-orange-500/30 to-slate-900/70 z-10" />
-                <div className="relative z-20 text-center px-6">
-                  <span className="text-xs uppercase tracking-widest text-orange-300 font-semibold block mb-2">
-                    Omnichannel Contact Center
-                  </span>
-                  <h3 className="text-3xl font-bold text-white">SETCONNEQ</h3>
-                  <p className="text-sm text-slate-200 mt-1">Voice · WhatsApp · Web Chat · Email · Social</p>
-                </div>
+              <div className="relative rounded-xl overflow-hidden shadow-xl border border-slate-200 bg-white aspect-video group">
                 <img
-                  src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop"
-                  alt="SETCONNEQ omnichannel analytics"
-                  className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-[1.02] transition-transform duration-500"
+                  src="/screenshots/setconneq-agent-workspace.webp"
+                  alt="SETCONNEQ unified agent workspace with live voice softphone, Web Chat, WhatsApp, and embedded SetCRM KYC panel"
+                  className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
                 />
               </div>
             </div>

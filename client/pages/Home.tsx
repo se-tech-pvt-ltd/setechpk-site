@@ -237,9 +237,9 @@ export default function Home() {
                                 </div>
                                 <div className="bg-orange-800/50 relative min-h-[180px]">
                                     <img
-                                        src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop"
-                                        alt="SETCONNEQ Omnichannel Analytics"
-                                        className="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-overlay"
+                                        src="/screenshots/setconneq-ivr-designer.webp"
+                                        alt="SETCONNEQ visual IVR Designer with English and Urdu call flow routing"
+                                        className="absolute inset-0 w-full h-full object-cover object-top opacity-90"
                                     />
                                 </div>
                             </div>
