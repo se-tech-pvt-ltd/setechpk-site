@@ -1,83 +1,132 @@
-import { useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { AlertCircle, Check, CircleCheck, Copy, Loader2, Mail, Phone, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Phone, Send } from "lucide-react";
-import { toast } from "sonner";
 import { SEO } from "@/components/SEO";
 
+const CONTACT_ENDPOINT = "https://setconneq.com/api/contact";
+const CONTACT_EMAIL = "info@setech.pk";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Contact() {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [fullname, setFullname] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState("");
+  const [company, setCompany] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const [status, setStatus] = useState<"idle" | "submitting" | "sent" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [mailtoHref, setMailtoHref] = useState("");
+  const [summaryText, setSummaryText] = useState("");
+  const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setErrorMessage("");
 
-    if (website.trim() !== "") {
-      toast.success("Message sent successfully!", {
-        description: "We'll get back to you as soon as possible.",
-      });
+    const payload = {
+      firstName: firstName.trim().slice(0, 80),
+      lastName: lastName.trim().slice(0, 80),
+      email: email.trim().toLowerCase().slice(0, 254),
+      company: company.trim().slice(0, 120),
+      intent: "demo",
+      message: message.trim().slice(0, 4000),
+      website,
+      source: "setech.pk/contact",
+    };
+
+    if (!payload.firstName || !payload.lastName) {
+      setErrorMessage("Please enter your first name and last name.");
+      setStatus("error");
+      return;
+    }
+    if (!EMAIL_RE.test(payload.email)) {
+      setErrorMessage("Please enter a valid work email address.");
+      setStatus("error");
+      return;
+    }
+    if (payload.message.length < 5) {
+      setErrorMessage("Please include a brief message about your demo request.");
+      setStatus("error");
       return;
     }
 
-    const trimmedName = fullname.trim();
-    const trimmedEmail = email.trim();
-    const trimmedSubject = subject.trim();
-    const trimmedMessage = message.trim();
+    const formattedSummary = [
+      `Name: ${payload.firstName} ${payload.lastName}`.trim(),
+      `Work email: ${payload.email}`,
+      payload.company ? `Company: ${payload.company}` : null,
+      "",
+      payload.message,
+    ]
+      .filter((line): line is string => line !== null)
+      .join("\n");
 
-    if (!trimmedName || !EMAIL_RE.test(trimmedEmail) || !trimmedSubject || trimmedMessage.length < 5) {
-      toast.error("Please check your details", {
-        description: "Enter your name, a valid email address, subject, and a brief message.",
-      });
-      return;
-    }
-
-    setIsSubmitting(true);
+    setSummaryText(formattedSummary);
+    setStatus("submitting");
 
     try {
-      const response = await fetch("https://portal.applynext.io/api/email", {
+      const res = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Accept: "application/json",
         },
-        body: JSON.stringify({
-          fullname: trimmedName.slice(0, 120),
-          email: trimmedEmail.slice(0, 254),
-          subject: trimmedSubject.slice(0, 160),
-          message: trimmedMessage.slice(0, 4000),
-        }),
+        body: JSON.stringify(payload),
       });
 
-      if (response.ok) {
-        toast.success("Message sent successfully!", {
-          description: "We'll get back to you as soon as possible.",
-        });
-        setFullname("");
-        setEmail("");
-        setSubject("");
-        setMessage("");
-      } else {
-        toast.error("Failed to send message", {
-          description: "Please try again or email us directly at info@setech.pk.",
-        });
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        throw new Error(data?.error || `Request failed with status ${res.status}`);
       }
-    } catch {
-      toast.error("Unable to reach email service", {
-        description: "Please check your connection or email info@setech.pk directly.",
-      });
-    } finally {
-      setIsSubmitting(false);
+
+      setStatus("sent");
+    } catch (err) {
+      const subject = encodeURIComponent("SE TECH Demo Request");
+      const body = encodeURIComponent(formattedSummary);
+      setMailtoHref(`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`);
+      setErrorMessage(
+        err instanceof Error && err.message && !err.message.startsWith("Request failed")
+          ? `${err.message} You can also email us directly at ${CONTACT_EMAIL}.`
+          : `We couldn't submit your request automatically right now. Please send it directly to ${CONTACT_EMAIL} using the button below.`,
+      );
+      setStatus("error");
     }
-  };
+  }
+
+  async function handleCopySummary() {
+    try {
+      await navigator.clipboard.writeText(summaryText);
+      setCopied(true);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  function resetForm() {
+    setStatus("idle");
+    setErrorMessage("");
+    setCopied(false);
+    setFirstName("");
+    setLastName("");
+    setEmail("");
+    setCompany("");
+    setMessage("");
+  }
 
   return (
     <div className="overflow-x-hidden">
@@ -86,6 +135,7 @@ export default function Contact() {
         description="Request a live demo or sandbox access for SETCONNEQ (AI omnichannel contact center & Voice AI) or SetCRM (banking & compliance CRM with SetAI). Email info@setech.pk or call +92 333 2413454."
         keywords="SETCONNEQ demo, SetCRM demo, SetAI demo, contact SE TECH, omnichannel contact center demo, banking CRM sandbox"
       />
+
       {/* Hero */}
       <section className="bg-secondary/30 py-12 lg:py-20">
         <div className="container-width text-center max-w-4xl mx-auto">
@@ -104,7 +154,7 @@ export default function Contact() {
               <div>
                 <h2 className="text-2xl font-bold mb-4">Talk to Our Product Team</h2>
                 <p className="text-muted-foreground mb-6">
-                  Tell us about your call/chat channels, KYC or complaint workflows, or cloud vs. on-premise requirements.
+                  Tell us about your call/chat channels, KYC or complaint workflows, or cloud vs. on-premise requirements. We reply within one business day.
                 </p>
               </div>
 
@@ -116,8 +166,8 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="font-bold text-base mb-1">Email Us</h3>
-                      <a href="mailto:info@setech.pk" className="text-sm text-primary hover:underline">
-                        info@setech.pk
+                      <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm text-primary hover:underline">
+                        {CONTACT_EMAIL}
                       </a>
                     </div>
                   </CardContent>
@@ -141,38 +191,118 @@ export default function Contact() {
             </div>
 
             {/* Contact Form */}
-            <div className="bg-background rounded-2xl shadow-xl border p-6 lg:p-8">
-              <h2 className="text-xl font-bold mb-4">Request Demo or Sandbox Access</h2>
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="hidden" aria-hidden="true">
-                  <Label htmlFor="website">Website</Label>
-                  <Input
-                    id="website"
-                    name="website"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={website}
-                    onChange={(e) => setWebsite(e.target.value)}
-                  />
-                </div>
+            {status === "sent" ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className="flex flex-col items-center justify-center rounded-2xl border bg-background p-8 sm:p-10 text-center shadow-xl"
+              >
+                <span className="grid h-12 w-12 place-items-center rounded-full bg-emerald-500/15 text-emerald-600">
+                  <CircleCheck className="h-6 w-6" />
+                </span>
+                <h2 className="mt-4 text-xl font-bold text-foreground">Request received</h2>
+                <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                  Thanks for reaching out. A member of the SE TECH team will reply to{" "}
+                  <strong className="text-foreground">{email}</strong> within one business day.
+                </p>
+                <Button variant="outline" size="sm" className="mt-6 rounded-full" onClick={resetForm}>
+                  Send another message
+                </Button>
+              </div>
+            ) : (
+              <div className="bg-background rounded-2xl shadow-xl border p-6 lg:p-8">
+                <h2 className="text-xl font-bold mb-4">Request Demo or Sandbox Access</h2>
 
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <Label htmlFor="fullname">Full Name</Label>
+                {status === "error" && errorMessage && (
+                  <div
+                    role="alert"
+                    className="mb-5 flex items-start gap-2.5 rounded-xl border border-destructive/30 bg-destructive/10 p-3.5 text-xs sm:text-sm text-foreground"
+                  >
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
+                    <div className="space-y-2">
+                      <p>{errorMessage}</p>
+                      {mailtoHref && (
+                        <div className="flex flex-wrap items-center gap-3">
+                          <a
+                            href={mailtoHref}
+                            className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline"
+                          >
+                            <Mail className="h-3.5 w-3.5" />
+                            Send via email app
+                          </a>
+                          {summaryText && (
+                            <button
+                              type="button"
+                              onClick={handleCopySummary}
+                              className="inline-flex items-center gap-1 font-medium text-muted-foreground hover:text-foreground"
+                            >
+                              {copied ? (
+                                <>
+                                  <Check className="h-3.5 w-3.5 text-emerald-600" />
+                                  Copied
+                                </>
+                              ) : (
+                                <>
+                                  <Copy className="h-3.5 w-3.5" />
+                                  Copy message
+                                </>
+                              )}
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  {/* Honeypot anti-spam field */}
+                  <div className="hidden" aria-hidden="true">
+                    <Label htmlFor="website">Website</Label>
                     <Input
-                      id="fullname"
-                      placeholder="Your name"
-                      maxLength={120}
-                      value={fullname}
-                      onChange={(e) => setFullname(e.target.value)}
-                      required
+                      id="website"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
                     />
                   </div>
+
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <Label htmlFor="firstName">First name</Label>
+                      <Input
+                        id="firstName"
+                        name="firstName"
+                        autoComplete="given-name"
+                        maxLength={80}
+                        value={firstName}
+                        onChange={(e) => setFirstName(e.target.value)}
+                        required
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label htmlFor="lastName">Last name</Label>
+                      <Input
+                        id="lastName"
+                        name="lastName"
+                        autoComplete="family-name"
+                        maxLength={80}
+                        value={lastName}
+                        onChange={(e) => setLastName(e.target.value)}
+                        required
+                      />
+                    </div>
+                  </div>
+
                   <div className="space-y-1.5">
-                    <Label htmlFor="email">Work Email</Label>
+                    <Label htmlFor="email">Work email</Label>
                     <Input
                       id="email"
+                      name="email"
                       type="email"
+                      autoComplete="email"
                       placeholder="you@company.com"
                       maxLength={254}
                       value={email}
@@ -180,52 +310,58 @@ export default function Contact() {
                       required
                     />
                   </div>
-                </div>
 
-                <div className="space-y-1.5">
-                  <Label htmlFor="subject">Product Interest</Label>
-                  <Input
-                    id="subject"
-                    placeholder="SETCONNEQ, SetCRM, or Both"
-                    maxLength={160}
-                    value={subject}
-                    onChange={(e) => setSubject(e.target.value)}
-                    required
-                  />
-                </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="company">
+                      Company <span className="text-muted-foreground font-normal">(optional)</span>
+                    </Label>
+                    <Input
+                      id="company"
+                      name="company"
+                      autoComplete="organization"
+                      maxLength={120}
+                      value={company}
+                      onChange={(e) => setCompany(e.target.value)}
+                    />
+                  </div>
 
-                <div className="space-y-1.5">
-                  <Label htmlFor="message">Message</Label>
-                  <Textarea
-                    id="message"
-                    placeholder="Share your team size, channels (Voice/WhatsApp/Web Chat), or CRM requirements..."
-                    className="min-h-[120px]"
-                    maxLength={4000}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    required
-                  />
-                </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="message">How can we help?</Label>
+                    <Textarea
+                      id="message"
+                      name="message"
+                      placeholder="Share whether you're interested in SETCONNEQ, SetCRM, or both — plus your team size and channels..."
+                      className="min-h-[120px]"
+                      maxLength={4000}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      required
+                    />
+                  </div>
 
-                <Button type="submit" className="w-full h-10 text-base" disabled={isSubmitting}>
-                  {isSubmitting ? (
-                    "Sending..."
-                  ) : (
-                    <>
-                      Request Demo <Send className="ml-2 h-4 w-4" />
-                    </>
-                  )}
-                </Button>
+                  <Button type="submit" className="w-full h-11 text-base" disabled={status === "submitting"}>
+                    {status === "submitting" ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        Request Demo <Send className="ml-2 h-4 w-4" />
+                      </>
+                    )}
+                  </Button>
 
-                <p className="text-xs text-muted-foreground text-center">
-                  By submitting, you agree to our{" "}
-                  <Link to="/privacy-policy" className="text-primary hover:underline">
-                    Privacy Policy
-                  </Link>
-                  .
-                </p>
-              </form>
-            </div>
+                  <p className="text-xs text-muted-foreground text-center">
+                    By submitting, you agree to our{" "}
+                    <Link to="/privacy-policy" className="text-primary hover:underline">
+                      Privacy Policy
+                    </Link>
+                    .
+                  </p>
+                </form>
+              </div>
+            )}
           </div>
         </div>
       </section>

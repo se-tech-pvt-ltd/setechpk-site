@@ -76,7 +76,7 @@ export default function PrivacyPolicy() {
               </div>
               <div className="h-[1px] w-full bg-slate-200 dark:bg-slate-800" />
               <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-sm lg:text-base">
-                When you submit the contact form on <a href="https://setech.pk/contact" className="text-orange-600 hover:underline">setech.pk/contact</a>, we collect your name, email address, subject, and message solely to respond to your inquiry. Submissions are relayed via SE TECH&apos;s email infrastructure (<code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded">portal.applynext.io</code>) to <a href="mailto:info@setech.pk" className="text-orange-600 hover:underline">info@setech.pk</a>.
+                When you submit the contact form on <a href="https://setech.pk/contact" className="text-orange-600 hover:underline">setech.pk/contact</a>, we collect your name, work email, optional company name, and message solely to respond to your demo or inquiry request. Submissions are delivered via SE TECH&apos;s Google Workspace SMTP contact API (<code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded">setconneq.com/api/contact</code>) to <a href="mailto:info@setech.pk" className="text-orange-600 hover:underline">info@setech.pk</a>.
               </p>
             </CardContent>
           </Card>
