@@ -14,6 +14,10 @@
   RewriteRule ^projects/fresh-basket/?$ https://setech.pk/products [L,R=301]
   RewriteRule ^projects/applynext-crm/?$ https://setech.pk/products/set-crm [L,R=301]
 
+  # Strip trailing slash on non-root URLs (external requests only)
+  RewriteCond %{THE_REQUEST} \s/+(.+?)/+(\?[^\s]*)?\s [NC]
+  RewriteRule ^ https://setech.pk/%1 [L,R=301]
+
   # Handle Authorization Header
   RewriteCond %{HTTP:Authorization} .
   RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

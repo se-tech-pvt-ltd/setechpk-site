@@ -35,6 +35,10 @@ interface ModuleItem {
     alt: string;
     caption: string;
     tag: string;
+    width: number;
+    height: number;
+    srcSet?: string;
+    sizes?: string;
   }[];
 }
 
@@ -57,12 +61,18 @@ const MODULES: ModuleItem[] = [
     screens: [
       {
         src: "/crm/dashboard.webp",
+        srcSet: "/crm/dashboard-640w.webp 640w, /crm/dashboard-1024w.webp 1024w, /crm/dashboard.webp 1600w",
+        sizes: "(max-width: 1024px) 100vw, 640px",
+        width: 1600,
+        height: 699,
         alt: "SetCRM Main Dashboard showing KPI summary cards, sales funnel, leads by source, and leads by agent charts",
         caption: "Main operations dashboard with live KPI cards and funnel breakdowns",
         tag: "Main Dashboard",
       },
       {
         src: "/crm/dashboard-add-widget.webp",
+        width: 1600,
+        height: 689,
         alt: "SetCRM Widget Library panel allowing users to drag and drop analytical widgets onto the dashboard",
         caption: "Modular Widget Library for role-specific dashboards",
         tag: "Widget Builder",
@@ -87,12 +97,16 @@ const MODULES: ModuleItem[] = [
     screens: [
       {
         src: "/crm/customers-kyc.webp",
+        width: 1600,
+        height: 689,
         alt: "SetCRM KYC Information screen displaying identity verification status and complaint overview",
         caption: "KYC identity verification view with complaint summary sidebar",
         tag: "KYC Verification",
       },
       {
         src: "/crm/customer-full-details.webp",
+        width: 1600,
+        height: 693,
         alt: "SetCRM Customer 360 profile showing personal details, contact information, and digital banking status",
         caption: "Customer 360° dossier with active audit-logged KYC session banner",
         tag: "Customer 360°",
@@ -117,12 +131,16 @@ const MODULES: ModuleItem[] = [
     screens: [
       {
         src: "/crm/customer-accounts.webp",
+        width: 1600,
+        height: 689,
         alt: "SetCRM Account Details screen showing financial summary, branch code, customer info, and quick account actions",
         caption: "Account Details workspace with balance summary and quick actions",
         tag: "Bank Accounts",
       },
       {
         src: "/crm/customer-cards.webp",
+        width: 1600,
+        height: 689,
         alt: "SetCRM Card Details screen showing blocked debit card preview, linked account, and recent transaction history",
         caption: "Card lifecycle view with controls and live transaction feed",
         tag: "Card Controls",
@@ -147,18 +165,24 @@ const MODULES: ModuleItem[] = [
     screens: [
       {
         src: "/crm/complaint-details.webp",
+        width: 1600,
+        height: 692,
         alt: "SetCRM Complaint Details page displaying 4-level TAT escalation deadlines, assignment, status, and case notes",
         caption: "Case investigation workspace with 4-level escalation timers",
         tag: "TAT & Escalations",
       },
       {
         src: "/crm/complaint-creation.webp",
+        width: 1600,
+        height: 693,
         alt: "SetCRM guided complaint registration wizard showing customer lookup, channel, branch, and product selection",
         caption: "Guided multi-step complaint intake linked to customer accounts",
         tag: "Case Intake",
       },
       {
         src: "/crm/customer-linked-complaints.webp",
+        width: 1600,
+        height: 642,
         alt: "SetCRM Customer Complaints tab listing historical tickets with status badges, priority, and assignee",
         caption: "Historical complaints tab inside the customer dossier",
         tag: "Ticket History",
@@ -183,6 +207,8 @@ const MODULES: ModuleItem[] = [
     screens: [
       {
         src: "/crm/workflow-creator.webp",
+        width: 1600,
+        height: 693,
         alt: "SetCRM visual workflow creator showing Trigger, Conditions, and Assign User action nodes",
         caption: "No-code Trigger → Conditions → Action workflow editor",
         tag: "Workflow Builder",
@@ -207,6 +233,8 @@ const MODULES: ModuleItem[] = [
     screens: [
       {
         src: "/crm/session-recording-audit.webp",
+        width: 1600,
+        height: 692,
         alt: "SetCRM Session Recording Audit viewer with playback controls, speed selector, and privacy masking note",
         caption: "Privacy-masked session replay player with skip-inactive playback",
         tag: "Session Replay",
@@ -255,6 +283,10 @@ const FAQS = [
 
 function BrowserFrame({
   src,
+  srcSet,
+  sizes,
+  width,
+  height,
   alt,
   caption,
   tag,
@@ -262,6 +294,10 @@ function BrowserFrame({
   priority = false,
 }: {
   src: string;
+  srcSet?: string;
+  sizes?: string;
+  width: number;
+  height: number;
   alt: string;
   caption?: string;
   tag?: string;
@@ -311,6 +347,10 @@ function BrowserFrame({
         <div className="bg-slate-50">
           <img
             src={src}
+            srcSet={srcSet}
+            sizes={sizes}
+            width={width}
+            height={height}
             alt={alt}
             loading={priority ? "eager" : "lazy"}
             className="w-full h-auto block object-cover object-top"
@@ -333,6 +373,8 @@ export default function SetCrm() {
     src: string;
     alt: string;
     caption: string;
+    width: number;
+    height: number;
   } | null>(null);
 
   const activeModule = MODULES.find((m) => m.id === activeTab) ?? MODULES[0];
@@ -353,8 +395,8 @@ export default function SetCrm() {
   return (
     <div className="bg-background text-foreground overflow-x-hidden">
       <SEO
-        title="SetCRM - Banking, Fintech & Compliance CRM Platform"
-        description="SetCRM unifies SetAI natural-language data querying, KYC verification, Customer 360° profiles, bank accounts & cards management, 4-level SLA complaint escalations, visual workflow automation, and privacy-masked session replay audits."
+        title="SetCRM — Banking, KYC & Complaint CRM with SetAI | SE TECH"
+        description="SetCRM unifies Customer 360°, gated KYC, bank accounts & cards, 4-level TAT complaint escalations, no-code workflows, session replay, and SetAI querying."
         keywords="SetCRM, SetAI, banking CRM, fintech CRM Pakistan, KYC CRM, complaint management system, TAT escalation CRM, workflow automation CRM, session replay audit, SE TECH"
       />
 
@@ -374,8 +416,8 @@ export default function SetCrm() {
             </Badge>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08]">
-              Every customer, account &amp; complaint in{" "}
-              <span className="text-gradient">one audited workspace</span>
+              SetCRM — Banking, KYC &amp;{" "}
+              <span className="text-gradient">Complaint Management CRM</span>
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
@@ -422,6 +464,10 @@ export default function SetCrm() {
           >
             <BrowserFrame
               src="/crm/dashboard.webp"
+              srcSet="/crm/dashboard-640w.webp 640w, /crm/dashboard-1024w.webp 1024w, /crm/dashboard.webp 1600w"
+              sizes="(max-width: 1024px) 100vw, 1024px"
+              width={1600}
+              height={699}
               alt="SetCRM Main Dashboard displaying live KPI summary cards, sales funnel, leads by source, and agent breakdown"
               tag="Main Dashboard"
               priority
@@ -430,6 +476,8 @@ export default function SetCrm() {
                   src: "/crm/dashboard.webp",
                   alt: "SetCRM Main Dashboard",
                   caption: "Main Operations Dashboard — KPI summary, sales funnel, lead sources & agent metrics",
+                  width: 1600,
+                  height: 699,
                 })
               }
             />
@@ -546,6 +594,10 @@ export default function SetCrm() {
                   {activeModule.screens.length === 1 ? (
                     <BrowserFrame
                       src={activeModule.screens[0].src}
+                      srcSet={activeModule.screens[0].srcSet}
+                      sizes={activeModule.screens[0].sizes}
+                      width={activeModule.screens[0].width}
+                      height={activeModule.screens[0].height}
                       alt={activeModule.screens[0].alt}
                       caption={activeModule.screens[0].caption}
                       tag={activeModule.screens[0].tag}
@@ -555,6 +607,10 @@ export default function SetCrm() {
                     <>
                       <BrowserFrame
                         src={activeModule.screens[0].src}
+                        srcSet={activeModule.screens[0].srcSet}
+                        sizes={activeModule.screens[0].sizes}
+                        width={activeModule.screens[0].width}
+                        height={activeModule.screens[0].height}
                         alt={activeModule.screens[0].alt}
                         caption={activeModule.screens[0].caption}
                         tag={activeModule.screens[0].tag}
@@ -569,6 +625,10 @@ export default function SetCrm() {
                           <BrowserFrame
                             key={shot.src}
                             src={shot.src}
+                            srcSet={shot.srcSet}
+                            sizes={shot.sizes}
+                            width={shot.width}
+                            height={shot.height}
                             alt={shot.alt}
                             caption={shot.caption}
                             tag={shot.tag}
@@ -701,6 +761,37 @@ export default function SetCrm() {
                 ))}
               </tbody>
             </table>
+          </div>
+
+          {/* Contextual deep-dive links */}
+          <div className="mt-8 grid sm:grid-cols-3 gap-4">
+            <Link
+              to="/products/set-ai"
+              className="group rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-primary/40 hover:bg-orange-50/40 transition-colors"
+            >
+              <div className="text-xs font-bold uppercase tracking-wider text-primary mb-1">AI Layer</div>
+              <div className="font-bold text-slate-900 group-hover:text-primary transition-colors flex items-center gap-1">
+                Explore SetAI Natural-Language Querying <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+              </div>
+            </Link>
+            <Link
+              to="/solutions/banking-crm"
+              className="group rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-primary/40 hover:bg-orange-50/40 transition-colors"
+            >
+              <div className="text-xs font-bold uppercase tracking-wider text-primary mb-1">Industry Fit</div>
+              <div className="font-bold text-slate-900 group-hover:text-primary transition-colors flex items-center gap-1">
+                Banking, Fintech &amp; AMC Architecture <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+              </div>
+            </Link>
+            <Link
+              to="/compare/setcrm-vs-generic-crm"
+              className="group rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-primary/40 hover:bg-orange-50/40 transition-colors"
+            >
+              <div className="text-xs font-bold uppercase tracking-wider text-primary mb-1">Comparison</div>
+              <div className="font-bold text-slate-900 group-hover:text-primary transition-colors flex items-center gap-1">
+                Full Comparison: SetCRM vs. Horizontal CRMs <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+              </div>
+            </Link>
           </div>
         </div>
       </section>
@@ -835,6 +926,8 @@ export default function SetCrm() {
               <div className="max-h-[82vh] overflow-auto bg-slate-100">
                 <img
                   src={lightbox.src}
+                  width={lightbox.width}
+                  height={lightbox.height}
                   alt={lightbox.alt}
                   className="w-full h-auto block"
                 />

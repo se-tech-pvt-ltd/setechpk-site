@@ -39,8 +39,8 @@ export default function TermsOfService() {
   return (
     <div className="overflow-hidden min-h-screen bg-slate-50/50 pb-16">
       <SEO
-        title="Terms of Service - SE TECH"
-        description="Terms of Service governing use of https://setech.pk and software solutions provided by SE TECH (Pvt) Ltd."
+        title="Terms of Service — SE TECH (Pvt) Ltd"
+        description="Review the Terms of Service governing use of setech.pk and enterprise SaaS platforms (SETCONNEQ and SetCRM) provided by SE TECH (Pvt) Ltd."
       />
 
       <section className="bg-slate-900 text-white py-14 lg:py-20 relative overflow-hidden">

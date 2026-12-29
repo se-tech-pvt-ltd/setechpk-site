@@ -59,8 +59,9 @@ export function Footer() {
                 </a>
               </li>
               <li><Link to="/products/set-crm" className="hover:text-primary transition-colors">SetCRM Platform</Link></li>
-              <li><Link to="/products/cxb" className="hover:text-primary transition-colors">Voice AI &amp; IVR Overview</Link></li>
-              <li><Link to="/products" className="hover:text-primary transition-colors">Compare Suite</Link></li>
+              <li><Link to="/products/set-ai" className="hover:text-primary transition-colors">SetAI &amp; Voice AI</Link></li>
+              <li><Link to="/solutions/banking-crm" className="hover:text-primary transition-colors">Banking &amp; AMC CRM</Link></li>
+              <li><Link to="/compare/setcrm-vs-generic-crm" className="hover:text-primary transition-colors">SetCRM vs. Generic CRMs</Link></li>
               <li><Link to="/integrations" className="hover:text-primary transition-colors">Integrations</Link></li>
             </ul>
           </div>

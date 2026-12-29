@@ -143,6 +143,71 @@ const SETCRM_FAQS = [
   },
 ];
 
+const SET_AI_FAQS = [
+  {
+    q: "How does SetAI enforce permissions and data privacy?",
+    a: "SetAI is designed to respect the signed-in user's role-based access control (RBAC) and time-boxed KYC permissions inside SetCRM. Users can only query records they are already authorized to view, and sensitive fields remain subject to PII masking policies.",
+  },
+  {
+    q: "What languages do SETCONNEQ Voice AI agents support?",
+    a: "SETCONNEQ Voice AI agents and the Visual IVR Designer support both English (en-US) and Urdu (ur-PK) call routing, prompts, and speaker-labeled transcripts for teams serving Pakistan, the UAE, and MENA.",
+  },
+  {
+    q: "What happens when a caller needs a human agent during a Voice AI call?",
+    a: "Rather than relying on unconstrained prompts, Voice AI runs with deterministic Visual IVR fallbacks and executes context-preserving warm handoffs to live ACD queues — passing call notes and transcripts directly to the agent workspace.",
+  },
+  {
+    q: "Can SetAI and Voice AI run in private-VPC or on-premise environments?",
+    a: "Yes. Both SETCONNEQ and SetCRM support cloud, private-VPC, and dedicated on-premise deployment architectures to align with internal IT security and institutional data-residency requirements.",
+  },
+];
+
+const BANKING_CRM_FAQS = [
+  {
+    q: "Who is SE TECH's Banking & AMC CRM solution designed for?",
+    a: "It is designed for retail and digital banks, microfinance institutions, fintechs, payment operators, insurance teams, and asset management companies (AMCs) in Pakistan, the UAE, and MENA that need structured KYC, account/card servicing, and multi-level complaint turnaround tracking.",
+  },
+  {
+    q: "Does SetCRM claim formal regulatory certifications?",
+    a: "No — SetCRM does not claim third-party regulatory certification. Instead, it provides configurable 4-level TAT escalation workflows, gated time-boxed KYC viewing logs, privacy-masked session replay, RBAC, and private-VPC or on-premise hosting to support regulated institutional policies and internal audits.",
+  },
+  {
+    q: "Can SetCRM and SETCONNEQ be deployed on-premise for data residency?",
+    a: "Yes. Both platforms support cloud, private-VPC, and dedicated on-premise deployment architectures so customer records, KYC dossiers, call recordings, and session replays can stay within your approved infrastructure boundary.",
+  },
+  {
+    q: "How does the embedded omnichannel workspace help bank service desks?",
+    a: "When a customer calls via SIP voice or messages over official WhatsApp Business API, SETCONNEQ opens live SetCRM KYC, account, card, and complaint panels inside the same agent screen — eliminating tab switching and speeding up first-contact resolution.",
+  },
+  {
+    q: "How do supervisors monitor compliance and SLA breaches in real time?",
+    a: "Supervisors track overdue complaint counters across four configurable TAT escalation levels, review automated AI Interaction Ratings on calls and chats, query live backlogs via SetAI, and replay agent sessions with sensitive input masking enabled.",
+  },
+];
+
+const COMPARE_FAQS = [
+  {
+    q: "When should a business choose a horizontal CRM like Salesforce, Dynamics 365, or Zoho?",
+    a: "Horizontal CRMs are a strong fit for broad B2B sales organizations with complex deal-pipeline forecasting, large global partner ecosystems, or existing corporate licenses spanning marketing and sales automation outside regulated banking service desks.",
+  },
+  {
+    q: "When is SetCRM a better fit than a generic sales CRM?",
+    a: "SetCRM fits best when teams run regulated banking, fintech, microfinance, or AMC service desks that need native accounts/cards/loans entities, gated time-boxed KYC access, 4-level TAT complaint escalations, masked session replay, SetAI querying, bilingual Voice/WhatsApp integration, or on-premise hosting out of the box.",
+  },
+  {
+    q: "What hidden costs appear when retrofitting a sales CRM for banking complaints?",
+    a: "Organizations typically spend significant engineering effort building custom account/card objects, licensing third-party CTI telephony and WhatsApp connectors, adding separate session-recording or audit tools, and maintaining custom BI reports — each creating ongoing upgrade and integration overhead.",
+  },
+  {
+    q: "Can SetCRM run on-premise or inside a private VPC?",
+    a: "Yes. Unlike many multi-tenant public-cloud-only SaaS CRMs, SetCRM supports cloud, private-VPC, and dedicated on-premise deployments to satisfy internal security and regional data-residency requirements.",
+  },
+  {
+    q: "Does SetCRM include omnichannel Voice AI and WhatsApp out of the box?",
+    a: "SetCRM pairs natively with SETCONNEQ — SE TECH's omnichannel contact center uniting SIP trunks, bilingual English/Urdu Voice AI agents, Visual IVR Designer, official WhatsApp Business API, Web Chat, Email, and AI Interaction Ratings inside one shared agent screen.",
+  },
+];
+
 function breadcrumb(items) {
   return {
     "@type": "BreadcrumbList",
@@ -155,13 +220,24 @@ function breadcrumb(items) {
   };
 }
 
+function faqNode(items) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
 const ROUTES = [
   {
     path: "/",
     outFile: "index.html",
-    title: "SE TECH - AI Omnichannel Contact Center & Enterprise CRM",
+    title: "SE TECH — AI Omnichannel Contact Center & Banking CRM",
     description:
-      "SE TECH (Pvt) Ltd builds two integrated AI SaaS platforms: SETCONNEQ (omnichannel contact center with Voice AI agents, visual IVR, WhatsApp & chat) and SetCRM (banking & compliance CRM with SetAI).",
+      "SE TECH builds SETCONNEQ (Voice AI, IVR, WhatsApp & live chat contact center) and SetCRM (banking, KYC & SLA complaint CRM with SetAI) for Pakistan & MENA.",
     keywords:
       "SE TECH, SETCONNEQ, SetCRM, SetAI, Voice AI agents, omnichannel contact center, banking CRM, KYC CRM, WhatsApp Business API, IVR designer, Pakistan, UAE",
     schema: { "@context": "https://schema.org", "@graph": [orgNode, websiteNode, setconneqNode, setcrmNode] },
@@ -169,16 +245,32 @@ const ROUTES = [
   {
     path: "/products",
     outFile: "products/index.html",
-    title: "Our Products - SetCRM & SETCONNEQ Omnichannel | SE TECH",
+    title: "Products — SETCONNEQ Omnichannel & SetCRM | SE TECH",
     description:
-      "Explore SE TECH's two AI SaaS products: SETCONNEQ (omnichannel contact center with Voice AI agents, visual IVR, WhatsApp & chat) and SetCRM (banking & compliance CRM with SetAI).",
-    keywords: "SETCONNEQ, SetCRM, SetAI, Voice AI agents, omnichannel contact center, banking CRM",
+      "Explore SE TECH's AI SaaS suite: SETCONNEQ omnichannel contact center with Voice AI agents and SetCRM banking, KYC & complaint CRM with SetAI querying.",
+    keywords: "SETCONNEQ, SetCRM, SetAI, Voice AI agents, omnichannel contact center, banking CRM, WhatsApp Business API, IVR designer, KYC CRM",
     schema: {
       "@context": "https://schema.org",
       "@graph": [
         orgNode,
         setconneqNode,
         setcrmNode,
+        {
+          "@type": "CollectionPage",
+          url: `${SITE_URL}/products`,
+          name: "SE TECH AI Product Suite",
+          isPartOf: { "@id": `${SITE_URL}/#website` },
+          about: { "@id": `${SITE_URL}/#organization` },
+        },
+        {
+          "@type": "ItemList",
+          name: "SE TECH AI SaaS Products",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "SETCONNEQ", url: "https://setconneq.com" },
+            { "@type": "ListItem", position: 2, name: "SetCRM", url: `${SITE_URL}/products/set-crm` },
+            { "@type": "ListItem", position: 3, name: "SetAI & Voice AI", url: `${SITE_URL}/products/set-ai` },
+          ],
+        },
         breadcrumb([
           { name: "Home", url: SITE_URL },
           { name: "Products", url: `${SITE_URL}/products` },
@@ -189,9 +281,9 @@ const ROUTES = [
   {
     path: "/products/set-crm",
     outFile: "products/set-crm/index.html",
-    title: "SetCRM - Banking, Fintech & Compliance CRM Platform | SE TECH",
+    title: "SetCRM — Banking, KYC & Complaint CRM with SetAI | SE TECH",
     description:
-      "SetCRM unifies SetAI natural-language data querying, KYC verification, Customer 360° profiles, bank accounts & cards management, 4-level SLA complaint escalations, visual workflow automation, and privacy-masked session replay audits.",
+      "SetCRM unifies Customer 360°, gated KYC, bank accounts & cards, 4-level TAT complaint escalations, no-code workflows, session replay, and SetAI querying.",
     keywords:
       "SetCRM, SetAI, banking CRM, fintech CRM Pakistan, KYC CRM, complaint management system, TAT escalation CRM, workflow automation CRM, session replay audit, SE TECH",
     schema: {
@@ -199,14 +291,7 @@ const ROUTES = [
       "@graph": [
         orgNode,
         setcrmNode,
-        {
-          "@type": "FAQPage",
-          mainEntity: SETCRM_FAQS.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
-          })),
-        },
+        faqNode(SETCRM_FAQS),
         breadcrumb([
           { name: "Home", url: SITE_URL },
           { name: "Products", url: `${SITE_URL}/products` },
@@ -216,11 +301,40 @@ const ROUTES = [
     },
   },
   {
+    path: "/products/set-ai",
+    outFile: "products/set-ai/index.html",
+    title: "SetAI & Voice AI — Natural-Language CRM & Call AI | SE TECH",
+    description:
+      "Query live CRM, KYC & SLA data in plain language with SetAI, automate English/Urdu calls with Voice AI agents, and score 100% of interactions automatically.",
+    keywords:
+      "SetAI, natural language CRM query, Voice AI agents Pakistan, English Urdu Voice AI, AI Interaction Ratings, banking AI CRM, SETCONNEQ AI, SE TECH",
+    schema: {
+      "@context": "https://schema.org",
+      "@graph": [
+        orgNode,
+        setcrmNode,
+        setconneqNode,
+        {
+          "@type": "WebPage",
+          url: `${SITE_URL}/products/set-ai`,
+          name: "SetAI & Bilingual Voice AI",
+          isPartOf: { "@id": `${SITE_URL}/#website` },
+        },
+        faqNode(SET_AI_FAQS),
+        breadcrumb([
+          { name: "Home", url: SITE_URL },
+          { name: "Products", url: `${SITE_URL}/products` },
+          { name: "SetAI & Voice AI", url: `${SITE_URL}/products/set-ai` },
+        ]),
+      ],
+    },
+  },
+  {
     path: "/products/cxb",
     outFile: "products/cxb/index.html",
-    title: "SETCONNEQ - AI Omnichannel Contact Center & Voice AI Agents | SE TECH",
+    title: "SETCONNEQ — Voice AI & WhatsApp Contact Center | SE TECH",
     description:
-      "SETCONNEQ (formerly CXB) unites bilingual English & Urdu Voice AI agents, SIP trunks, visual IVR Designer, WhatsApp Business API, Web Chat, Email, Social, and AI Interaction Ratings.",
+      "SETCONNEQ (formerly CXB) unites English & Urdu Voice AI agents, SIP trunks, visual IVR, WhatsApp Business API, web chat, email, and AI QA ratings.",
     keywords:
       "SETCONNEQ, Voice AI agents, omnichannel contact center Pakistan, WhatsApp Business API, IVR designer, SIP trunks, English Urdu AI bot",
     schema: {
@@ -237,16 +351,92 @@ const ROUTES = [
     },
   },
   {
+    path: "/solutions/banking-crm",
+    outFile: "solutions/banking-crm/index.html",
+    title: "Banking, Fintech & AMC CRM — KYC & TAT Compliance | SE TECH",
+    description:
+      "Purpose-built banking, fintech & AMC CRM for Pakistan and MENA with gated KYC, account/card controls, 4-level TAT escalations, SetAI, and on-prem options.",
+    keywords:
+      "banking CRM Pakistan, fintech CRM, AMC CRM, KYC CRM software, complaint TAT tracking CRM, on-premise banking CRM MENA, SetCRM",
+    schema: {
+      "@context": "https://schema.org",
+      "@graph": [
+        orgNode,
+        setcrmNode,
+        setconneqNode,
+        {
+          "@type": "WebPage",
+          url: `${SITE_URL}/solutions/banking-crm`,
+          name: "Banking, Fintech & AMC CRM Solution",
+          isPartOf: { "@id": `${SITE_URL}/#website` },
+        },
+        faqNode(BANKING_CRM_FAQS),
+        breadcrumb([
+          { name: "Home", url: SITE_URL },
+          { name: "Products", url: `${SITE_URL}/products` },
+          { name: "Banking CRM", url: `${SITE_URL}/solutions/banking-crm` },
+        ]),
+      ],
+    },
+  },
+  {
+    path: "/compare/setcrm-vs-generic-crm",
+    outFile: "compare/setcrm-vs-generic-crm/index.html",
+    title: "SetCRM vs. Generic CRMs for Banking & Compliance | SE TECH",
+    description:
+      "Compare SetCRM against horizontal sales CRMs (Salesforce, Dynamics, Zoho) across native KYC, banking entities, 4-level TAT timers, SetAI, and on-prem hosting.",
+    keywords:
+      "SetCRM vs Salesforce, SetCRM vs Dynamics 365, SetCRM vs Zoho, banking CRM comparison, KYC CRM vs sales CRM, complaint management CRM",
+    schema: {
+      "@context": "https://schema.org",
+      "@graph": [
+        orgNode,
+        setcrmNode,
+        {
+          "@type": "WebPage",
+          url: `${SITE_URL}/compare/setcrm-vs-generic-crm`,
+          name: "SetCRM vs. Horizontal Sales CRMs",
+          isPartOf: { "@id": `${SITE_URL}/#website` },
+        },
+        faqNode(COMPARE_FAQS),
+        breadcrumb([
+          { name: "Home", url: SITE_URL },
+          { name: "Products", url: `${SITE_URL}/products` },
+          { name: "SetCRM vs. Generic CRMs", url: `${SITE_URL}/compare/setcrm-vs-generic-crm` },
+        ]),
+      ],
+    },
+  },
+  {
     path: "/integrations",
     outFile: "integrations/index.html",
-    title: "Integrations - Connect SETCONNEQ & SetCRM to Your Stack | SE TECH",
+    title: "Integrations — SIP, WhatsApp, Banking APIs & n8n | SE TECH",
     description:
-      "Connect SETCONNEQ and SetCRM with SIP trunks, WhatsApp Business API, core banking APIs, webhooks, n8n, Zapier, and Make.com.",
+      "Connect SETCONNEQ and SetCRM with SIP trunks, WhatsApp Business API, core banking & card APIs, webhooks, n8n, Zapier, and Make.com.",
     keywords: "SETCONNEQ integrations, SetCRM integrations, n8n, Zapier, Make.com, WhatsApp Business API, SIP trunks, core banking API",
     schema: {
       "@context": "https://schema.org",
       "@graph": [
         orgNode,
+        {
+          "@type": "WebPage",
+          url: `${SITE_URL}/integrations`,
+          name: "SETCONNEQ & SetCRM Integrations",
+          isPartOf: { "@id": `${SITE_URL}/#website` },
+        },
+        {
+          "@type": "ItemList",
+          name: "Supported SETCONNEQ & SetCRM Integrations",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "SIP Trunks & WebRTC Telephony" },
+            { "@type": "ListItem", position: 2, name: "Official Meta WhatsApp Business Cloud API" },
+            { "@type": "ListItem", position: 3, name: "Core Banking & Card Management APIs" },
+            { "@type": "ListItem", position: 4, name: "REST & GraphQL Webhooks" },
+            { "@type": "ListItem", position: 5, name: "n8n Workflow Automation" },
+            { "@type": "ListItem", position: 6, name: "Zapier" },
+            { "@type": "ListItem", position: 7, name: "Make.com" },
+          ],
+        },
         breadcrumb([
           { name: "Home", url: SITE_URL },
           { name: "Integrations", url: `${SITE_URL}/integrations` },
@@ -257,9 +447,9 @@ const ROUTES = [
   {
     path: "/about",
     outFile: "about/index.html",
-    title: "About SE TECH - SaaS Product Company for Omnichannel & CRM",
+    title: "About SE TECH — Omnichannel & Banking CRM Product Company",
     description:
-      "SE TECH (Pvt) Ltd is a product-focused software company building SETCONNEQ (AI omnichannel contact center) and SetCRM (banking & compliance CRM with SetAI) for Pakistan and MENA.",
+      "SE TECH (Pvt) Ltd builds SETCONNEQ (AI omnichannel contact center) and SetCRM (banking & compliance CRM with SetAI) for organizations in Pakistan & MENA.",
     keywords: "about SE TECH, SETCONNEQ company, SetCRM company, SaaS product company Pakistan, AI contact center UAE",
     schema: {
       "@context": "https://schema.org",
@@ -281,14 +471,21 @@ const ROUTES = [
   {
     path: "/contact",
     outFile: "contact/index.html",
-    title: "Book a Demo - Contact SE TECH",
+    title: "Book a Product Demo — SETCONNEQ & SetCRM | SE TECH",
     description:
-      "Request a live demo or sandbox access for SETCONNEQ (AI omnichannel contact center & Voice AI) or SetCRM (banking & compliance CRM with SetAI). Email info@setech.pk or call +92 333 2413454.",
+      "Schedule a live walkthrough of SETCONNEQ (Voice AI & omnichannel) or request SetCRM sandbox access. Reach SE TECH at info@setech.pk or +92 333 2413454.",
     keywords: "SETCONNEQ demo, SetCRM demo, SetAI demo, contact SE TECH, omnichannel contact center demo, banking CRM sandbox",
     schema: {
       "@context": "https://schema.org",
       "@graph": [
         orgNode,
+        {
+          "@type": "ContactPage",
+          url: `${SITE_URL}/contact`,
+          name: "Book a Product Demo — SE TECH",
+          isPartOf: { "@id": `${SITE_URL}/#website` },
+          mainEntity: { "@id": `${SITE_URL}/#organization` },
+        },
         breadcrumb([
           { name: "Home", url: SITE_URL },
           { name: "Book a Demo", url: `${SITE_URL}/contact` },
@@ -299,10 +496,10 @@ const ROUTES = [
   {
     path: "/privacy-policy",
     outFile: "privacy-policy/index.html",
-    title: "Privacy Policy - SE TECH",
+    title: "Privacy Policy — SE TECH (Pvt) Ltd",
     description:
-      "SE TECH Privacy Policy explaining how we handle website contact inquiries and information obtained through LinkedIn APIs and related services.",
-    keywords: "SE TECH privacy policy, data protection, user rights",
+      "Read how SE TECH (Pvt) Ltd collects, protects, and handles website demo inquiries, contact data, and authorized LinkedIn API information.",
+    keywords: "Privacy Policy, SE TECH privacy, LinkedIn API, data protection, data privacy, user rights",
     schema: {
       "@context": "https://schema.org",
       "@graph": [
@@ -317,9 +514,9 @@ const ROUTES = [
   {
     path: "/terms",
     outFile: "terms/index.html",
-    title: "Terms of Service - SE TECH",
+    title: "Terms of Service — SE TECH (Pvt) Ltd",
     description:
-      "Terms of Service governing use of https://setech.pk and SaaS products provided by SE TECH (Pvt) Ltd.",
+      "Review the Terms of Service governing use of setech.pk and enterprise SaaS platforms (SETCONNEQ and SetCRM) provided by SE TECH (Pvt) Ltd.",
     keywords: "SE TECH terms of service, legal",
     schema: {
       "@context": "https://schema.org",
@@ -336,7 +533,7 @@ const ROUTES = [
     path: "/404",
     outFile: "404.html",
     title: "Page Not Found (404) | SE TECH",
-    description: "The requested page could not be found on SE TECH.",
+    description: "The requested page could not be found on setech.pk.",
     keywords: "SE TECH",
     noindex: true,
     schema: { "@context": "https://schema.org", "@graph": [orgNode] },
@@ -365,16 +562,22 @@ function buildHeadTags(route) {
     : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
   const safeJsonLd = JSON.stringify(route.schema).replace(/</g, "\\u003c");
 
-  return [
+  const tags = [
     `<title>${escapeHtml(route.title)}</title>`,
     `<meta name="title" content="${escapeAttr(route.title)}" />`,
     `<meta name="description" content="${escapeAttr(route.description)}" />`,
     `<meta name="keywords" content="${escapeAttr(route.keywords)}" />`,
     `<meta name="author" content="SE TECH (Pvt) Ltd" />`,
     `<meta name="robots" content="${robots}" />`,
-    `<link rel="canonical" href="${canonicalUrl}" />`,
+  ];
+
+  if (!route.noindex) {
+    tags.push(`<link rel="canonical" href="${canonicalUrl}" />`);
+  }
+
+  tags.push(
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:url" content="${canonicalUrl}" />`,
+    ...(!route.noindex ? [`<meta property="og:url" content="${canonicalUrl}" />`] : []),
     `<meta property="og:title" content="${escapeAttr(route.title)}" />`,
     `<meta property="og:description" content="${escapeAttr(route.description)}" />`,
     `<meta property="og:image" content="${OG_IMAGE}" />`,
@@ -384,13 +587,15 @@ function buildHeadTags(route) {
     `<meta property="og:site_name" content="SE TECH" />`,
     `<meta property="og:locale" content="en_US" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:url" content="${canonicalUrl}" />`,
+    ...(!route.noindex ? [`<meta name="twitter:url" content="${canonicalUrl}" />`] : []),
     `<meta name="twitter:title" content="${escapeAttr(route.title)}" />`,
     `<meta name="twitter:description" content="${escapeAttr(route.description)}" />`,
     `<meta name="twitter:image" content="${OG_IMAGE}" />`,
     `<meta name="twitter:image:alt" content="${escapeAttr(route.title)}" />`,
     `<script type="application/ld+json">${safeJsonLd}</script>`,
-  ].join("\n  ");
+  );
+
+  return tags.join("\n  ");
 }
 
 async function run() {
@@ -456,7 +661,7 @@ async function run() {
       .trim()
       .split(" ")
       .filter(Boolean).length;
-    console.log(`Prerendered ${route.outFile.padEnd(26)} (${words} words)`);
+    console.log(`Prerendered ${route.outFile.padEnd(40)} (${words} words)`);
   }
 }
 

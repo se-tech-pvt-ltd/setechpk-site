@@ -14,8 +14,8 @@ const NotFound = () => {
   return (
     <div className="py-24 flex items-center justify-center bg-background px-4">
       <SEO
-        title="Page Not Found (404)"
-        description="The requested page could not be found on SE TECH."
+        title="Page Not Found (404) | SE TECH"
+        description="The requested page could not be found on setech.pk."
         noindex
       />
       <div className="text-center space-y-6 max-w-md mx-auto">

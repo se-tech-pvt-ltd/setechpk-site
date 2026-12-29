@@ -69,17 +69,23 @@ export function SEO({
     upsertMeta("author", author);
     upsertMeta("robots", robots);
 
+    if (!noindex) {
+      upsertMeta("og:url", fullUrl, true);
+      upsertMeta("twitter:url", fullUrl);
+    } else {
+      removeMeta("og:url", true);
+      removeMeta("twitter:url");
+    }
+
     upsertMeta("og:title", fullTitle, true);
     upsertMeta("og:description", description, true);
     upsertMeta("og:type", ogType, true);
-    upsertMeta("og:url", fullUrl, true);
     upsertMeta("og:image", ogImage, true);
     upsertMeta("og:image:alt", title, true);
     upsertMeta("og:site_name", "SE TECH", true);
     upsertMeta("og:locale", "en_US", true);
 
     upsertMeta("twitter:card", "summary_large_image");
-    upsertMeta("twitter:url", fullUrl);
     upsertMeta("twitter:title", fullTitle);
     upsertMeta("twitter:description", description);
     upsertMeta("twitter:image", ogImage);
@@ -97,13 +103,17 @@ export function SEO({
       removeMeta("article:modified_time", true);
     }
 
-    let canonicalEl = document.querySelector('link[rel="canonical"]');
-    if (!canonicalEl) {
-      canonicalEl = document.createElement("link");
+    const existingCanonical = document.querySelector('link[rel="canonical"]');
+    if (noindex) {
+      if (existingCanonical) existingCanonical.remove();
+    } else if (existingCanonical) {
+      existingCanonical.setAttribute("href", fullUrl);
+    } else {
+      const canonicalEl = document.createElement("link");
       canonicalEl.setAttribute("rel", "canonical");
+      canonicalEl.setAttribute("href", fullUrl);
       document.head.appendChild(canonicalEl);
     }
-    canonicalEl.setAttribute("href", fullUrl);
   }, [
     fullTitle,
     title,
@@ -116,6 +126,7 @@ export function SEO({
     robots,
     publishedTime,
     modifiedTime,
+    noindex,
   ]);
 
   return null;

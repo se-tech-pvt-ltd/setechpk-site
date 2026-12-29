@@ -9,8 +9,8 @@ export default function About() {
   return (
     <div className="overflow-x-hidden">
       <SEO
-        title="About SE TECH - SaaS Product Company for Omnichannel & CRM"
-        description="SE TECH (Pvt) Ltd is a product-focused software company building SETCONNEQ (AI omnichannel contact center) and SetCRM (banking & compliance CRM with SetAI) for Pakistan and MENA."
+        title="About SE TECH — Omnichannel & Banking CRM Product Company"
+        description="SE TECH (Pvt) Ltd builds SETCONNEQ (AI omnichannel contact center) and SetCRM (banking & compliance CRM with SetAI) for organizations in Pakistan & MENA."
         keywords="about SE TECH, SETCONNEQ company, SetCRM company, SaaS product company Pakistan, AI contact center UAE"
       />
 

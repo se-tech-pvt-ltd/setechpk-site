@@ -9,8 +9,8 @@ export default function Cxb() {
   return (
     <div className="overflow-x-hidden">
       <SEO
-        title="SETCONNEQ - AI Omnichannel Contact Center & Voice AI Agents"
-        description="SETCONNEQ (formerly CXB) unites bilingual English & Urdu Voice AI agents, SIP trunks, visual IVR Designer, WhatsApp Business API, Web Chat, Email, Social, and AI Interaction Ratings."
+        title="SETCONNEQ — Voice AI & WhatsApp Contact Center | SE TECH"
+        description="SETCONNEQ (formerly CXB) unites English & Urdu Voice AI agents, SIP trunks, visual IVR, WhatsApp Business API, web chat, email, and AI QA ratings."
         keywords="SETCONNEQ, Voice AI agents, omnichannel contact center Pakistan, WhatsApp Business API, IVR designer, SIP trunks, English Urdu AI bot"
       />
 

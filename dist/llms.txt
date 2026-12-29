@@ -19,7 +19,10 @@
 ## Key Pages
 
 - Products Suite: https://setech.pk/products
-- SetCRM & SetAI: https://setech.pk/products/set-crm
+- SetCRM — Banking, KYC & Complaint CRM: https://setech.pk/products/set-crm
+- SetAI & Bilingual Voice AI: https://setech.pk/products/set-ai
+- Banking, Fintech & AMC CRM Solution: https://setech.pk/solutions/banking-crm
+- SetCRM vs. Horizontal Sales CRMs: https://setech.pk/compare/setcrm-vs-generic-crm
 - SETCONNEQ & Voice AI Overview: https://setech.pk/products/cxb
 - Product Integrations: https://setech.pk/integrations (SIP trunks, WhatsApp Cloud API, core banking APIs, webhooks, n8n, Zapier, Make.com)
 - About SE TECH: https://setech.pk/about

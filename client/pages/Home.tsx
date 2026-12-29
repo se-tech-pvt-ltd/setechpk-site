@@ -29,8 +29,8 @@ export default function Home() {
   return (
     <div className="overflow-x-hidden">
       <SEO
-        title="SE TECH - AI Omnichannel Contact Center & Enterprise CRM"
-        description="SE TECH (Pvt) Ltd builds two integrated AI SaaS platforms: SETCONNEQ (omnichannel contact center with Voice AI agents, visual IVR, WhatsApp & chat) and SetCRM (banking & compliance CRM with SetAI)."
+        title="SE TECH — AI Omnichannel Contact Center & Banking CRM"
+        description="SE TECH builds SETCONNEQ (Voice AI, IVR, WhatsApp & live chat contact center) and SetCRM (banking, KYC & SLA complaint CRM with SetAI) for Pakistan & MENA."
         keywords="SE TECH, SETCONNEQ, SetCRM, SetAI, Voice AI agents, omnichannel contact center, banking CRM, KYC CRM, WhatsApp Business API, IVR designer, Pakistan, UAE"
         ogType="website"
       />
@@ -251,7 +251,7 @@ export default function Home() {
                     </Link>
                   </Button>
                   <Button variant="outline" className="rounded-full px-5" asChild>
-                    <Link to="/contact">Request Sandbox</Link>
+                    <Link to="/solutions/banking-crm">Banking CRM</Link>
                   </Button>
                 </div>
               </CardContent>
@@ -332,27 +332,39 @@ export default function Home() {
                 icon: ShieldCheck,
                 title: "Security & Audit Governance",
                 desc: "Time-boxed KYC viewing sessions, role-based access control, HD call recordings, and privacy-masked session replay built for regulated reviews.",
+                href: "/solutions/banking-crm",
+                cta: "Banking & AMC CRM",
               },
               {
                 icon: Landmark,
                 title: "Cloud, VPC or On-Premise",
                 desc: "Deploy rapidly in the cloud or inside your own private VPC / Pakistan Tier-III / on-premise environment for strict data-residency requirements.",
+                href: "/compare/setcrm-vs-generic-crm",
+                cta: "Compare vs. Generic CRMs",
               },
               {
                 icon: Globe,
                 title: "Built for Pakistan & MENA",
                 desc: "Native English and Urdu (en-US / ur-PK) Voice AI and IVR prompts, WhatsApp Business API focus, and local enterprise deployment support.",
+                href: "/products/set-ai",
+                cta: "Explore SetAI & Voice AI",
               },
             ].map((card) => {
               const Icon = card.icon;
               return (
-                <Card key={card.title} className="bg-white border border-slate-200 shadow-sm">
-                  <CardContent className="pt-6 space-y-3">
+                <Card key={card.title} className="bg-white border border-slate-200 shadow-sm flex flex-col">
+                  <CardContent className="pt-6 space-y-3 flex flex-col flex-grow">
                     <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h3 className="font-bold text-base text-slate-900">{card.title}</h3>
-                    <p className="text-sm text-slate-600 leading-relaxed">{card.desc}</p>
+                    <p className="text-sm text-slate-600 leading-relaxed flex-grow">{card.desc}</p>
+                    <Link
+                      to={card.href}
+                      className="inline-flex items-center text-xs font-semibold text-primary hover:underline pt-1"
+                    >
+                      {card.cta} <ArrowRight className="ml-1 h-3 w-3" />
+                    </Link>
                   </CardContent>
                 </Card>
               );

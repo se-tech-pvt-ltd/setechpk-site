@@ -23,8 +23,8 @@ export default function PrivacyPolicy() {
   return (
     <div className="overflow-hidden min-h-screen bg-slate-50/50 dark:bg-slate-950/50 pb-16">
       <SEO
-        title="Privacy Policy - SE TECH"
-        description="SE TECH Privacy Policy explaining how we handle information obtained through LinkedIn APIs and related services, data storage, retention, user rights, and contact details."
+        title="Privacy Policy — SE TECH (Pvt) Ltd"
+        description="Read how SE TECH (Pvt) Ltd collects, protects, and handles website demo inquiries, contact data, and authorized LinkedIn API information."
         keywords="Privacy Policy, SE TECH privacy, LinkedIn API, data protection, data privacy, user rights"
       />
 

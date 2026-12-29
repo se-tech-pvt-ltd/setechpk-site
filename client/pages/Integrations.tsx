@@ -9,8 +9,8 @@ export default function Integrations() {
   return (
     <div className="overflow-x-hidden">
       <SEO
-        title="Integrations - Connect SETCONNEQ & SetCRM to Your Stack"
-        description="Connect SETCONNEQ and SetCRM with SIP trunks, WhatsApp Business API, core banking APIs, webhooks, n8n, Zapier, and Make.com."
+        title="Integrations — SIP, WhatsApp, Banking APIs & n8n | SE TECH"
+        description="Connect SETCONNEQ and SetCRM with SIP trunks, WhatsApp Business API, core banking & card APIs, webhooks, n8n, Zapier, and Make.com."
         keywords="SETCONNEQ integrations, SetCRM integrations, n8n, Zapier, Make.com, WhatsApp Business API, SIP trunks, core banking API"
       />
       {/* Hero */}
@@ -39,6 +39,8 @@ export default function Integrations() {
                   <div className="h-24 flex items-center justify-center mx-auto mb-6 bg-white rounded-lg p-4">
                     <img
                       src="/integrations/zapier.webp"
+                      width={175}
+                      height={80}
                       alt="Zapier"
                       className="h-20 w-auto object-contain hover:scale-105 transition-transform mix-blend-darken"
                     />
@@ -56,6 +58,8 @@ export default function Integrations() {
                   <div className="h-24 flex items-center justify-center mx-auto mb-6">
                     <img
                       src="/integrations/make.webp"
+                      width={80}
+                      height={80}
                       alt="Make.com"
                       className="h-20 w-auto object-contain hover:scale-105 transition-transform"
                     />
@@ -73,6 +77,8 @@ export default function Integrations() {
                   <div className="h-24 flex items-center justify-center mx-auto mb-6">
                     <img
                       src="/integrations/n8n.webp"
+                      width={80}
+                      height={80}
                       alt="n8n"
                       className="h-20 w-auto object-contain hover:scale-105 transition-transform"
                     />

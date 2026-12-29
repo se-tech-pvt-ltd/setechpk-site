@@ -131,8 +131,8 @@ export default function Contact() {
   return (
     <div className="overflow-x-hidden">
       <SEO
-        title="Book a Demo - Contact SE TECH"
-        description="Request a live demo or sandbox access for SETCONNEQ (AI omnichannel contact center & Voice AI) or SetCRM (banking & compliance CRM with SetAI). Email info@setech.pk or call +92 333 2413454."
+        title="Book a Product Demo — SETCONNEQ & SetCRM | SE TECH"
+        description="Schedule a live walkthrough of SETCONNEQ (Voice AI & omnichannel) or request SetCRM sandbox access. Reach SE TECH at info@setech.pk or +92 333 2413454."
         keywords="SETCONNEQ demo, SetCRM demo, SetAI demo, contact SE TECH, omnichannel contact center demo, banking CRM sandbox"
       />
 

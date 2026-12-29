@@ -65,10 +65,18 @@
 - **Is SetCRM available on-premise?** Yes — cloud, private-VPC, and on-premise deployments are supported for internal security and data-residency requirements.
 - **How can I request a demo or sandbox?** Submit the form at https://setech.pk/contact or email info@setech.pk.
 
+## Deep-Dive Architecture & Comparison Pages
+- **SetAI & Bilingual Voice AI (`https://setech.pk/products/set-ai`):** Covers three production AI layers — SetAI natural-language querying inside SetCRM (with example operational prompts and RBAC/PII guardrails), bilingual English (`en-US`) & Urdu (`ur-PK`) Voice AI agents over SIP with deterministic IVR fallback, and automated AI Interaction Ratings.
+- **Banking, Fintech & AMC CRM (`https://setech.pk/solutions/banking-crm`):** Details how regional financial institutions replace unlogged KYC access, spreadsheet complaint tracking, disconnected telephony/WhatsApp desks, and public-cloud residency limits using gated KYC sessions, 4-level TAT escalation matrices, masked session replay, and cloud/private-VPC/on-premise hosting (without claiming third-party regulatory certification).
+- **SetCRM vs. Horizontal Sales CRMs (`https://setech.pk/compare/setcrm-vs-generic-crm`):** Balanced 10-row comparison contrasting SetCRM against enterprise horizontal CRMs (e.g., Salesforce, Microsoft Dynamics 365, Zoho, HubSpot) and SMB sales CRMs across native banking entities, KYC access logging, 4-level TAT timers, masked session replay, SetAI, bilingual Voice/WhatsApp integration, and data residency.
+
 ## Key URLs
 - Home: https://setech.pk/
 - Products Suite: https://setech.pk/products
-- SetCRM & SetAI: https://setech.pk/products/set-crm
+- SetCRM — Banking, KYC & Complaint CRM: https://setech.pk/products/set-crm
+- SetAI & Bilingual Voice AI: https://setech.pk/products/set-ai
+- Banking, Fintech & AMC CRM Solution: https://setech.pk/solutions/banking-crm
+- SetCRM vs. Horizontal Sales CRMs: https://setech.pk/compare/setcrm-vs-generic-crm
 - SETCONNEQ & Voice AI Overview: https://setech.pk/products/cxb
 - Integrations: https://setech.pk/integrations
 - About SE TECH: https://setech.pk/about

@@ -31,6 +31,9 @@ export function Navbar({ darkHero = false }: NavbarProps) {
   const navLinks = [
     { name: "Products", href: "/products" },
     { name: "SetCRM", href: "/products/set-crm" },
+    { name: "SetAI", href: "/products/set-ai" },
+    { name: "Banking CRM", href: "/solutions/banking-crm" },
+    { name: "Compare", href: "/compare/setcrm-vs-generic-crm" },
     { name: "Integrations", href: "/integrations" },
     { name: "About", href: "/about" },
   ];
@@ -54,14 +57,14 @@ export function Navbar({ darkHero = false }: NavbarProps) {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center lg:space-x-4 xl:space-x-6">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.href;
               return (
                 <Link
                   key={link.name}
                   to={link.href}
-                  className={`text-sm font-medium transition-colors ${
+                  className={`whitespace-nowrap text-xs xl:text-sm font-medium transition-colors ${
                     isActive
                       ? "text-primary"
                       : useLightText
@@ -77,7 +80,7 @@ export function Navbar({ darkHero = false }: NavbarProps) {
               href="https://setconneq.com"
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center gap-1 text-sm font-medium transition-colors ${
+              className={`whitespace-nowrap inline-flex items-center gap-1 text-xs xl:text-sm font-medium transition-colors ${
                 useLightText
                   ? "text-orange-300 hover:text-orange-200"
                   : "text-primary hover:text-orange-700"
