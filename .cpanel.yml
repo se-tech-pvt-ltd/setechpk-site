@@ -2,6 +2,6 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/evotechg/public_html
     - test -d dist
-    - /usr/bin/find "$DEPLOYPATH" -mindepth 1 -maxdepth 1 ! -name '.well-known' -exec /bin/rm -rf {} +
-    - /bin/cp -a dist/. "$DEPLOYPATH/"
+    - /usr/bin/find "$DEPLOYPATH" -mindepth 1 -maxdepth 1 ! -name '.well-known' ! -name 'cgi-bin' ! -name '.user.ini' ! -name 'php.ini' -exec /bin/rm -rf {} +
+    - /bin/cp -R dist/. "$DEPLOYPATH/"
     - test -f .htaccess && /bin/cp -f .htaccess "$DEPLOYPATH/.htaccess" || true
