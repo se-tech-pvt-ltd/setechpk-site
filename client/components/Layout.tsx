@@ -7,7 +7,7 @@ interface LayoutProps {
   children: ReactNode;
 }
 
-const DARK_HERO_ROUTES = new Set(["/products/set-crm", "/products/cxb"]);
+const DARK_HERO_ROUTES = new Set(["/products/cxb"]);
 
 export function Layout({ children }: LayoutProps) {
   const location = useLocation();
