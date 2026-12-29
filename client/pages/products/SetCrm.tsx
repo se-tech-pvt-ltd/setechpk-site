@@ -415,9 +415,9 @@ export default function SetCrm() {
 
           {/* Hero Product Preview */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
             className="mt-10 lg:mt-14 max-w-5xl mx-auto"
           >
             <BrowserFrame
@@ -659,6 +659,52 @@ export default function SetCrm() {
         </div>
       </section>
 
+      {/* Comparison Table (GEO / AI-Citable HTML Table) */}
+      <section className="py-16 lg:py-20 bg-white border-b border-slate-200/80">
+        <div className="container-width max-w-5xl">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <Badge variant="outline" className="mb-3 border-primary/25 text-primary bg-primary/5">
+              Why Purpose-Built Matters
+            </Badge>
+            <h2 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-slate-900 mb-3">
+              SetCRM vs. Generic Sales CRMs
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600">
+              Built natively for banks, fintechs, AMCs, and compliance-driven service operations — not retrofitted from a basic sales pipeline.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead className="bg-slate-50 border-b border-slate-200">
+                <tr>
+                  <th className="py-3.5 px-5 font-semibold text-slate-900">Capability</th>
+                  <th className="py-3.5 px-5 font-semibold text-primary">SetCRM (SE TECH)</th>
+                  <th className="py-3.5 px-5 font-semibold text-slate-600">Generic Sales CRM</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200">
+                {[
+                  ["Natural-language data querying", "SetAI built in (RBAC & PII-masked)", "Separate BI add-on or manual SQL"],
+                  ["KYC & identity verification", "Native time-boxed, audit-logged KYC access", "Custom fields / manual plugins"],
+                  ["Accounts, cards & loans model", "Native banking entities & quick actions", "Not included out of the box"],
+                  ["Complaint TAT & escalations", "4-level overdue timers & guided intake", "Basic single-tier ticket status"],
+                  ["Auditability & session replay", "Privacy-masked agent session playback", "Text-only change logs"],
+                  ["Omnichannel Voice / IVR / WhatsApp", "Native SETCONNEQ + bilingual Voice AI", "Requires third-party CTI apps"],
+                  ["Deployment & data residency", "Cloud, Private VPC, or On-Premise", "Public multi-tenant cloud only"],
+                ].map(([cap, setcrm, generic]) => (
+                  <tr key={cap} className="hover:bg-slate-50/60">
+                    <td className="py-3.5 px-5 font-medium text-slate-900">{cap}</td>
+                    <td className="py-3.5 px-5 text-slate-800 font-medium">{setcrm}</td>
+                    <td className="py-3.5 px-5 text-slate-500">{generic}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       {/* FAQ Section */}
       <section className="py-16 lg:py-24">
         <div className="container-width max-w-3xl">
@@ -718,25 +764,6 @@ export default function SetCrm() {
           </div>
         </div>
       </section>
-
-      {/* FAQ JSON-LD */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: FAQS.map((f) => ({
-              "@type": "Question",
-              name: f.question,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: f.answer,
-              },
-            })),
-          }),
-        }}
-      />
 
       {/* CTA Banner */}
       <section className="pb-16 lg:pb-24">

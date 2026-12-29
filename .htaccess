@@ -2,22 +2,33 @@
   RewriteEngine On
   RewriteBase /
 
-  # Canonical host & protocol: force https://setech.pk (single 301 hop)
+  # Canonical host & protocol: force https://setech.pk
   RewriteCond %{HTTP_HOST} ^www\.setech\.pk$ [NC,OR]
   RewriteCond %{HTTPS} off
   RewriteRule ^(.*)$ https://setech.pk/$1 [L,R=301]
+
+  # Server-side 301 redirects for legacy/duplicate URLs
+  RewriteRule ^privacy/?$ https://setech.pk/privacy-policy [L,R=301]
+  RewriteRule ^services/?$ https://setech.pk/products [L,R=301]
+  RewriteRule ^projects/?$ https://setech.pk/products [L,R=301]
+  RewriteRule ^projects/fresh-basket/?$ https://setech.pk/products [L,R=301]
+  RewriteRule ^projects/applynext-crm/?$ https://setech.pk/products/set-crm [L,R=301]
 
   # Handle Authorization Header
   RewriteCond %{HTTP:Authorization} .
   RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-  # Don't rewrite existing files or directories
+  # Serve prerendered <route>/index.html cleanly without adding trailing slash
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-
-  # Rewrite SPA routes to index.html for client-side routing
-  RewriteRule ^ index.html [L]
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+?)/?$ $1/index.html [L]
 </IfModule>
+
+# Avoid automatic trailing-slash redirects on prerendered route folders
+DirectorySlash Off
+
+# Real HTTP 404 with branded prerendered 404 page
+ErrorDocument 404 /404.html
 
 # Compression
 <IfModule mod_deflate.c>
@@ -50,19 +61,19 @@
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
   Header unset X-XSS-Protection
 
-  # Always revalidate index.html so returning visitors get fresh asset hashes after deploy
+  # Always revalidate HTML so returning visitors get fresh asset hashes after deploy
   <FilesMatch "\.(html?)$">
     Header set Cache-Control "no-cache, must-revalidate"
   </FilesMatch>
 
-  # Long-term immutable cache for fingerprinted assets
+  # Long-term immutable cache for fingerprinted/versioned assets
   <FilesMatch "\.(js|css|webp|png|jpg|jpeg|svg|ico|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 </IfModule>
 
-# Explicit UTF-8 for llms.txt
-<FilesMatch "^llms\.txt$">
+# Explicit UTF-8 for llms.txt & llms-full.txt
+<FilesMatch "^llms(-full)?\.txt$">
   ForceType "text/plain; charset=utf-8"
 </FilesMatch>
 

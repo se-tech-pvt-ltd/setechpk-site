@@ -1,0 +1,78 @@
+# SE TECH (Pvt) Ltd — Full Product & AI Reference
+
+## Company Identity
+- **Legal Name:** SE TECH (Pvt) Ltd
+- **Brand Name:** SE TECH
+- **Category:** AI-Native SaaS Product Company (Omnichannel Contact Center & Enterprise Banking/Compliance CRM)
+- **Primary Website:** https://setech.pk
+- **Omnichannel Product Website:** https://setconneq.com
+- **Contact Email:** info@setech.pk
+- **Phone:** +92 333 2413454 (Mon–Fri, 9am–6pm PKT)
+- **LinkedIn:** https://www.linkedin.com/company/se-tech-pvt
+- **Instagram:** https://www.instagram.com/setech._/
+- **Markets Served:** Pakistan, United Arab Emirates (MENA), and global teams
+
+## Core AI Product Suite
+
+### 1. SETCONNEQ (formerly CXB) — AI Omnichannel Contact Center
+- **Product URL:** https://setconneq.com
+- **SE TECH Overview:** https://setech.pk/products/cxb
+- **Capabilities:**
+  - **Bilingual Voice AI Agents:** Autonomous English (`en-US`) and Urdu (`ur-PK`) Voice AI agents over SIP telephony with deterministic Visual IVR fallback and context-preserving warm handoffs to live human agents.
+  - **Voice, SIP Trunks & ACD Queues:** Built-in WebRTC softphone, extensions, skill-based routing, HD call recording, live call notes, and Supervisor Listen / Whisper / Barge controls.
+  - **Visual IVR Designer:** Drag-and-drop inbound call flow builder with reusable tasks, flow variables, DTMF menus, barge-in prompts, EN/UR branching, versioning, and validation.
+  - **Omnichannel Inbox:** Official Meta WhatsApp Business Cloud API (WABA), Website Live Chat, Email (Gmail/Outlook), Instagram Direct, Facebook Messenger, and mobile in-app chat.
+  - **AI Interaction Ratings:** Automated speaker-labeled English/Urdu transcripts, sentiment scoring, customer & agent mood timelines, politeness scores, and risk flags.
+- **Deployment:** Cloud, private VPC, and on-premise (including Pakistan Tier-III data-residency options for banks, fintechs, and AMCs).
+
+### 2. SetCRM — Enterprise Banking, Fintech & Compliance CRM
+- **Product URL:** https://setech.pk/products/set-crm
+- **Target Industries:** Banks, digital banking teams, fintechs, microfinance institutions, asset management companies (AMCs), insurance, and compliance-driven service operations.
+- **Core Modules:**
+  - **SetAI (Natural-Language Data Querying):** Built-in AI assistant allowing operations and compliance teams to query live Customer 360°, account, card, complaint, and 4-level SLA data in plain language without writing SQL or waiting for BI reports — designed to enforce RBAC and PII masking.
+  - **Dashboards & Modular Widget Library:** Live KPI summaries, sales funnel, source attribution, agent workload charts, and customizable drag-and-drop widgets.
+  - **KYC Verification & Customer 360° Profiles:** Identity verification panels with CNIC/expiry tracking, gated time-boxed KYC Data Access sessions attributed to the signed-in agent, and unified tabs for Accounts, Cards, Loans, Complaints, and E-Forms.
+  - **Accounts & Cards Lifecycle Controls:** Live balance summaries, branch codes, quick actions (Freeze Account, Download Statement, Transfer Funds), debit/credit card controls, PIN state, and transaction history.
+  - **Complaint Management & 4-Level TAT Escalations:** Guided intake wizard (Product → Issue → Details), 4-level turnaround-time (TAT) deadline timers with overdue day/hour/minute counters, internal notes, attachments, and historical ticket linking.
+  - **No-Code Visual Workflow Creator:** Trigger → Conditions → Actions canvas for automated assignment, escalation routing, and alert orchestration without engineering sprints.
+  - **Privacy-Masked Session Replay Audits:** Playback viewer with 1×/2×/4×/8× speeds, skip-inactive toggle, anonymized user metadata, and automatic privacy masking of sensitive form inputs.
+- **Deployment:** Cloud, private VPC, or dedicated on-premise.
+
+## How SETCONNEQ & SetCRM Work Together
+1. A customer calls (Voice/SIP) or messages (WhatsApp / Web Chat). Bilingual Voice AI or visual IVR handles routine inquiries in English or Urdu.
+2. Complex requests execute a warm handoff to a live queue with full transcript, call controls, and embedded SetCRM Customer 360° context inside the same screen.
+3. Agents verify gated KYC data, perform account/card actions, log complaints with 4-level TAT timers, and trigger no-code workflows.
+4. AI Interaction Ratings score every conversation while leaders query live CRM and SLA data via SetAI and verify actions using privacy-masked session replay.
+
+## SetCRM vs. Generic Sales CRMs
+- **Natural-language querying:** SetAI built in (RBAC & PII-masked) vs. separate BI add-on or manual SQL.
+- **KYC & identity verification:** Native time-boxed, audit-logged KYC access vs. custom fields/plugins.
+- **Accounts, cards & loans:** Native banking entities & quick actions vs. not included.
+- **Complaint TAT escalations:** 4-level overdue timers & guided intake vs. basic ticket status.
+- **Auditability:** Privacy-masked agent session replay vs. text-only logs.
+- **Voice / IVR / WhatsApp:** Native SETCONNEQ integration with bilingual Voice AI vs. third-party CTI apps.
+- **Data residency:** Cloud, Private VPC, or On-Premise vs. public multi-tenant cloud only.
+
+## Supported Integrations
+- SIP trunks & WebRTC telephony
+- Official Meta WhatsApp Business Cloud API (WABA)
+- Core banking, card management, and E-Form REST/GraphQL APIs
+- Webhooks, n8n (self-hosted/on-prem friendly), Zapier, and Make.com
+
+## Frequently Asked Questions (SetCRM)
+- **What is SetAI?** SetAI lets banking, compliance, and operations teams ask plain-language questions over live Customer 360°, account, complaint, and SLA data while respecting RBAC and KYC permissions.
+- **Who is SetCRM built for?** Banks, fintechs, microfinance institutions, AMCs, and compliance-driven service operations needing KYC governance, accounts/cards workflows, 4-level TAT escalations, and audit replay.
+- **Is SetCRM available on-premise?** Yes — cloud, private-VPC, and on-premise deployments are supported for internal security and data-residency requirements.
+- **How can I request a demo or sandbox?** Submit the form at https://setech.pk/contact or email info@setech.pk.
+
+## Key URLs
+- Home: https://setech.pk/
+- Products Suite: https://setech.pk/products
+- SetCRM & SetAI: https://setech.pk/products/set-crm
+- SETCONNEQ & Voice AI Overview: https://setech.pk/products/cxb
+- Integrations: https://setech.pk/integrations
+- About SE TECH: https://setech.pk/about
+- Book a Demo: https://setech.pk/contact
+- Privacy Policy: https://setech.pk/privacy-policy
+- Terms of Service: https://setech.pk/terms
+- Sitemap: https://setech.pk/sitemap.xml

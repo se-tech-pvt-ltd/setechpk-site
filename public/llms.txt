@@ -26,3 +26,7 @@
 - Book a Demo: https://setech.pk/contact
 - Privacy Policy: https://setech.pk/privacy-policy
 - Terms of Service: https://setech.pk/terms
+
+## Full Reference
+
+- [Full LLM Reference](https://setech.pk/llms-full.txt): Consolidated factual reference covering SETCONNEQ, Voice AI agents, SetCRM, SetAI, comparison table, integrations, and FAQs.

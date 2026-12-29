@@ -43,7 +43,7 @@ export default function Home() {
 
         <div className="container-width relative z-10">
           <div className="max-w-3xl mx-auto text-center space-y-5">
-            <motion.div initial="hidden" animate="visible" variants={fadeInUp}>
+            <motion.div initial={false} animate="visible" variants={fadeInUp}>
               <Badge
                 variant="outline"
                 className="border-primary/30 bg-white/80 text-primary px-3.5 py-1 text-xs font-semibold tracking-wide"
@@ -54,7 +54,7 @@ export default function Home() {
             </motion.div>
 
             <motion.h1
-              initial="hidden"
+              initial={false}
               animate="visible"
               variants={fadeInUp}
               className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08]"
@@ -64,7 +64,7 @@ export default function Home() {
             </motion.h1>
 
             <motion.p
-              initial="hidden"
+              initial={false}
               animate="visible"
               variants={fadeInUp}
               className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed"
@@ -77,7 +77,7 @@ export default function Home() {
             </motion.p>
 
             <motion.div
-              initial="hidden"
+              initial={false}
               animate="visible"
               variants={fadeInUp}
               className="flex flex-wrap items-center justify-center gap-3 pt-2"
@@ -112,9 +112,9 @@ export default function Home() {
 
           {/* Dual Unified Product Preview */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            transition={{ duration: 0.5 }}
             className="mt-10 lg:mt-14 max-w-5xl mx-auto"
           >
             <div className="rounded-2xl overflow-hidden bg-white border border-slate-200/90 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.2)]">

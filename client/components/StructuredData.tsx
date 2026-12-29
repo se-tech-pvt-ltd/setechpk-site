@@ -2,6 +2,11 @@ import { useEffect } from "react";
 
 export function StructuredData() {
   useEffect(() => {
+    // Prerendered static HTML already embeds the full @graph JSON-LD; skip duplicate injection.
+    if (document.querySelector('script[type="application/ld+json"]')) {
+      return;
+    }
+
     const graphSchema = {
       "@context": "https://schema.org",
       "@graph": [
