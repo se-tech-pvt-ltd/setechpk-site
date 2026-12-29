@@ -37,7 +37,7 @@ export default function PrivacyPolicy() {
           </Badge>
           <h1 className="text-3xl lg:text-5xl font-bold mb-4 tracking-tight">Privacy Policy</h1>
           <p className="text-slate-300 text-sm lg:text-base max-w-2xl mx-auto">
-            Last Updated: <span className="font-semibold text-white">August 2026</span>
+            Last Updated: <span className="font-semibold text-white">December 2026</span>
           </p>
         </div>
       </section>
@@ -60,7 +60,23 @@ export default function PrivacyPolicy() {
                 <strong className="font-semibold">SE TECH</strong> (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) respects your privacy and is committed to protecting your personal information.
               </p>
               <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-sm lg:text-base">
-                This Privacy Policy explains how our application uses information obtained through LinkedIn APIs and related services.
+                This Privacy Policy explains how SE TECH handles information submitted through our website (including contact inquiries) as well as information obtained through LinkedIn APIs and related services.
+              </p>
+            </CardContent>
+          </Card>
+
+          {/* Website Contact Form Inquiries */}
+          <Card className="border-border/60 shadow-sm">
+            <CardContent className="pt-6 space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-orange-500/10 text-orange-600 flex items-center justify-center shrink-0">
+                  <Mail className="h-5 w-5" />
+                </div>
+                <h2 id="website-inquiries" className="text-xl font-bold tracking-tight">Website &amp; Contact Form Inquiries</h2>
+              </div>
+              <div className="h-[1px] w-full bg-slate-200 dark:bg-slate-800" />
+              <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-sm lg:text-base">
+                When you submit the contact form on <a href="https://setech.pk/contact" className="text-orange-600 hover:underline">setech.pk/contact</a>, we collect your name, email address, subject, and message solely to respond to your inquiry. Submissions are relayed via SE TECH&apos;s email infrastructure (<code className="text-xs bg-slate-100 px-1.5 py-0.5 rounded">portal.applynext.io</code>) to <a href="mailto:info@setech.pk" className="text-orange-600 hover:underline">info@setech.pk</a>.
               </p>
             </CardContent>
           </Card>
@@ -279,10 +295,10 @@ export default function PrivacyPolicy() {
                   <span>Email: </span>
                   <a 
                     id="privacy-contact-email" 
-                    href="mailto:privacy@setech.pk" 
+                    href="mailto:info@setech.pk" 
                     className="text-orange-600 hover:underline font-medium"
                   >
-                    privacy@setech.pk
+                    info@setech.pk
                   </a>
                 </div>
                 <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">

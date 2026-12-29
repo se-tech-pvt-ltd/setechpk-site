@@ -1,0 +1,27 @@
+# SE TECH (Pvt) Ltd
+
+> Technology solutions company serving Pakistan, UAE, and international clients with custom software engineering, workflow automation, SetCRM, and SETCONNEQ AI omnichannel contact center.
+
+- Website: https://setech.pk
+- Flagship Product (Omnichannel Contact Center): https://setconneq.com
+- Email: info@setech.pk
+- Phone: +92 333 2413454
+- LinkedIn: https://www.linkedin.com/company/se-tech-pvt
+- Instagram: https://www.instagram.com/setech._/
+
+## Products
+
+- **SETCONNEQ (formerly CXB)** — https://setconneq.com (Overview: https://setech.pk/products/cxb)
+  AI-powered omnichannel contact center uniting Voice/SIP trunks, ACD queues, Visual IVR Designer (English & Urdu), Official WhatsApp Business API (WABA), Website Live Chat, Email, Facebook, and Instagram, plus Supervisor Listen/Whisper/Barge, HD recording, and bilingual AI Interaction Ratings. Available in cloud and on-premise deployments.
+- **SetCRM** — https://setech.pk/products/set-crm
+  Enterprise CRM for banking, fintech, and compliance-driven operations featuring KYC onboarding, Customer 360° profiles, Accounts & Cards management, SLA complaint ticketing, no-code visual workflow automation, and session replay audits.
+
+## Services & Case Studies
+
+- Services: https://setech.pk/services (Custom Software, CRM/ERP, Web & Mobile Apps, Cloud & DevOps, API Integrations, Dedicated Teams, UI/UX Design, Support & Maintenance)
+- Integrations: https://setech.pk/integrations (Zapier, Make.com, n8n, REST/GraphQL APIs)
+- Fresh Basket Case Study: https://setech.pk/projects/fresh-basket
+- ApplyNext CRM Case Study: https://setech.pk/projects/applynext-crm
+- Contact: https://setech.pk/contact
+- Privacy Policy: https://setech.pk/privacy-policy
+- Terms of Service: https://setech.pk/terms

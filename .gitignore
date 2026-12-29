@@ -11,6 +11,10 @@ node_modules
 dist-ssr
 *.local
 
+# Build / deployment archives (note: dist/ stays tracked for cPanel Git deploy)
+setech-deployment.zip
+*.bak
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

@@ -3,10 +3,16 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft, CheckCircle, Code2, Database, Globe, Server } from "lucide-react";
 import { Link } from "react-router-dom";
+import { SEO } from "@/components/SEO";
 
 export default function ApplyNext() {
     return (
         <div className="overflow-hidden">
+            <SEO
+                title="ApplyNext CRM Case Study - EdTech Admissions Platform"
+                description="How SE TECH engineered ApplyNext CRM using React, NestJS, MongoDB, and Docker to unify student applications, admissions workflows, and communication for higher education."
+                keywords="ApplyNext CRM, EdTech CRM, student application portal, SE TECH case study"
+            />
             {/* Hero */}
             <section className="bg-blue-50 py-12 lg:py-20">
                 <div className="container-width">

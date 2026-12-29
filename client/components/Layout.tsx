@@ -1,28 +1,29 @@
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
 
 interface LayoutProps {
-    children: ReactNode;
+  children: ReactNode;
 }
 
+const DARK_HERO_ROUTES = new Set(["/products/set-crm", "/products/cxb"]);
+
 export function Layout({ children }: LayoutProps) {
-    const location = useLocation();
+  const location = useLocation();
+  const isDarkHero = DARK_HERO_ROUTES.has(location.pathname);
 
-    // Scroll to top on route change
-    useEffect(() => {
-        window.scrollTo(0, 0);
-    }, [location.pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
-    return (
-        <div className="flex flex-col min-h-screen bg-background font-sans text-foreground">
-            <Navbar />
-            <main className="flex-grow pt-20">
-                {children}
-            </main>
-            <Footer />
-        </div>
-    );
+  return (
+    <div className="flex flex-col min-h-screen bg-background font-sans text-foreground">
+      <Navbar darkHero={isDarkHero} />
+      <main className={`flex-grow ${isDarkHero ? "" : "pt-20"}`}>
+        {children}
+      </main>
+      <Footer />
+    </div>
+  );
 }

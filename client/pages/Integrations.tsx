@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, CheckCircle, GitBranch, Link as LinkIcon, Workflow, Zap } from "lucide-react";
+import { Activity, ArrowRight, CheckCircle, GitBranch, Link as LinkIcon, Workflow, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SEO } from "@/components/SEO";
 
@@ -34,7 +34,7 @@ export default function Integrations() {
                                 <a href="https://zapier.com" target="_blank" rel="noopener noreferrer" className="block">
                                     <div className="h-24 flex items-center justify-center mx-auto mb-6 bg-white rounded-lg p-4">
                                         <img
-                                            src="/integrations/zapier.png"
+                                            src="/integrations/zapier.webp"
                                             alt="Zapier"
                                             className="h-20 w-auto object-contain hover:scale-105 transition-transform mix-blend-darken"
                                         />
@@ -51,7 +51,7 @@ export default function Integrations() {
                                 <a href="https://make.com" target="_blank" rel="noopener noreferrer" className="block">
                                     <div className="h-24 flex items-center justify-center mx-auto mb-6">
                                         <img
-                                            src="/integrations/make.png"
+                                            src="/integrations/make.webp"
                                             alt="Make.com"
                                             className="h-20 w-auto object-contain hover:scale-105 transition-transform"
                                         />
@@ -68,7 +68,7 @@ export default function Integrations() {
                                 <a href="https://n8n.io" target="_blank" rel="noopener noreferrer" className="block">
                                     <div className="h-24 flex items-center justify-center mx-auto mb-6">
                                         <img
-                                            src="/integrations/n8n.png"
+                                            src="/integrations/n8n.webp"
                                             alt="n8n"
                                             className="h-20 w-auto object-contain hover:scale-105 transition-transform"
                                         />
@@ -175,25 +175,5 @@ export default function Integrations() {
                 </div>
             </section>
         </div>
-    );
-}
-
-// Helper component for the benefits section
-function Activity({ className }: { className?: string }) {
-    return (
-        <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={className}
-        >
-            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-        </svg>
     );
 }

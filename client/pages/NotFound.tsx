@@ -1,33 +1,36 @@
-import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import { Button } from "@/components/ui/button";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { SEO } from "@/components/SEO";
 
 const NotFound = () => {
   const location = useLocation();
 
   useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname,
-    );
+    console.warn("404: Non-existent route accessed:", location.pathname);
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
+    <div className="py-24 flex items-center justify-center bg-background px-4">
+      <SEO
+        title="Page Not Found (404)"
+        description="The requested page could not be found on SE TECH."
+        noindex
+      />
       <div className="text-center space-y-6 max-w-md mx-auto">
-        <h1 className="text-9xl font-bold text-primary/20">404</h1>
+        <h1 className="text-8xl lg:text-9xl font-bold text-primary/20">404</h1>
         <div className="space-y-2">
           <h2 className="text-3xl font-bold tracking-tight">Page not found</h2>
           <p className="text-muted-foreground">
-            Sorry, we couldn't find the page you're looking for. It might have been moved or deleted.
+            Sorry, we couldn&apos;t find the page you&apos;re looking for. It might have been moved or deleted.
           </p>
         </div>
         <Button asChild className="rounded-full">
-          <a href="/">
+          <Link to="/">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Return Home
-          </a>
+          </Link>
         </Button>
       </div>
     </div>

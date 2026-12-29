@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle, Code2, Cpu, Globe, Rocket, Shield, Users, Zap, Layers, BarChart3 } from "lucide-react";
+import { ArrowRight, CheckCircle, Code2, ExternalLink, Layers, Rocket, Shield, Users, Zap, BarChart3, Globe } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -93,8 +93,8 @@ export default function Home() {
                         >
                             <div className="relative z-10 rounded-xl overflow-hidden shadow-xl border border-border/50 bg-background/50 backdrop-blur-sm">
                                 <img
-                                    src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"
-                                    alt="Dashboard Preview"
+                                    src="/crm/dashboard.webp"
+                                    alt="SetCRM live operations dashboard preview"
                                     className="w-full h-auto object-cover"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent"></div>
@@ -206,9 +206,9 @@ export default function Home() {
                                 </div>
                                 <div className="bg-slate-800/50 relative min-h-[180px]">
                                     <img
-                                        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"
-                                        alt="SET CRM"
-                                        className="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-overlay"
+                                        src="/crm/workflow-creator.webp"
+                                        alt="SetCRM visual workflow automation canvas"
+                                        className="absolute inset-0 w-full h-full object-cover opacity-85"
                                     />
                                 </div>
                             </div>
@@ -217,24 +217,28 @@ export default function Home() {
                         <Card className="overflow-hidden border-0 shadow-lg bg-orange-900 text-white">
                             <div className="grid md:grid-cols-2 h-full">
                                 <div className="p-6 flex flex-col justify-center">
-                                    <h3 className="text-xl font-bold mb-2">CXB</h3>
-                                    <p className="text-orange-100 text-sm mb-4">Communication and experience-based platform for modern businesses.</p>
+                                    <h3 className="text-xl font-bold mb-2">SETCONNEQ</h3>
+                                    <p className="text-orange-100 text-sm mb-4">AI omnichannel contact center uniting Voice/IVR, WhatsApp Business API, Web Chat, Email, and Social.</p>
                                     <ul className="space-y-1 mb-6">
                                         <li className="flex items-center gap-2 text-xs text-orange-100">
-                                            <CheckCircle className="h-3 w-3 text-white" /> Unified Dashboard
+                                            <CheckCircle className="h-3 w-3 text-white" /> Voice, SIP Trunks &amp; IVR Designer
                                         </li>
                                         <li className="flex items-center gap-2 text-xs text-orange-100">
-                                            <CheckCircle className="h-3 w-3 text-white" /> Smart Integrations
+                                            <CheckCircle className="h-3 w-3 text-white" /> English &amp; Urdu AI Bot
                                         </li>
                                     </ul>
-                                    <Button variant="secondary" size="sm" className="w-fit" asChild>
-                                        <Link to="/products/cxb">Explore CXB</Link>
-                                    </Button>
+                                    <div className="flex flex-wrap gap-2">
+                                        <Button variant="secondary" size="sm" className="w-fit" asChild>
+                                            <a href="https://setconneq.com" target="_blank" rel="noopener noreferrer">
+                                                Visit SETCONNEQ <ExternalLink className="ml-1.5 h-3 w-3" />
+                                            </a>
+                                        </Button>
+                                    </div>
                                 </div>
                                 <div className="bg-orange-800/50 relative min-h-[180px]">
                                     <img
-                                        src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop"
-                                        alt="CXB"
+                                        src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop"
+                                        alt="SETCONNEQ Omnichannel Analytics"
                                         className="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-overlay"
                                     />
                                 </div>
@@ -311,33 +315,35 @@ export default function Home() {
                 </div>
             </section>
 
-            {/* Testimonials */}
+            {/* Why Teams Choose SE TECH */}
             <section className="section-padding bg-secondary/30">
                 <div className="container-width">
-                    <h2 className="text-2xl font-bold text-center mb-8">Trusted by Industry Leaders</h2>
+                    <h2 className="text-2xl font-bold text-center mb-8">Why Teams Partner With SE TECH</h2>
                     <div className="grid md:grid-cols-3 gap-6">
-                        {[1, 2, 3].map((i) => (
-                            <Card key={i} className="bg-background border-none shadow-sm">
-                                <CardContent className="pt-6">
-                                    <div className="flex gap-1 mb-3">
-                                        {[1, 2, 3, 4, 5].map((star) => (
-                                            <svg key={star} className="w-3 h-3 text-yellow-500 fill-current" viewBox="0 0 20 20">
-                                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                                            </svg>
-                                        ))}
+                        {[
+                            {
+                                icon: <Shield className="h-5 w-5 text-primary" />,
+                                title: "Security & Auditability",
+                                desc: "Role-based workflows, session replay auditing, KYC tracking, and flexible cloud or on-premise deployment options for regulated teams."
+                            },
+                            {
+                                icon: <Globe className="h-5 w-5 text-primary" />,
+                                title: "Pakistan & UAE Ready",
+                                desc: "Built with regional realities in mind — English and Urdu AI capabilities, local deployment options, and responsive timezone-aligned support."
+                            },
+                            {
+                                icon: <Zap className="h-5 w-5 text-primary" />,
+                                title: "Product + Engineering Depth",
+                                desc: "We ship our own SaaS products (SetCRM and SETCONNEQ) alongside custom software and automation systems — no hand-offs to third parties."
+                            }
+                        ].map((item) => (
+                            <Card key={item.title} className="bg-background border-none shadow-sm">
+                                <CardContent className="pt-6 space-y-3">
+                                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                                        {item.icon}
                                     </div>
-                                    <p className="text-sm text-muted-foreground mb-4">
-                                        "SE TECH transformed our business operations with their custom software. The team is professional, responsive, and highly skilled."
-                                    </p>
-                                    <div className="flex items-center gap-3">
-                                        <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center font-bold text-primary text-xs">
-                                            JD
-                                        </div>
-                                        <div>
-                                            <div className="font-semibold text-sm">John Doe</div>
-                                            <div className="text-xs text-muted-foreground">CEO, TechCorp</div>
-                                        </div>
-                                    </div>
+                                    <h3 className="font-bold text-base">{item.title}</h3>
+                                    <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
                                 </CardContent>
                             </Card>
                         ))}

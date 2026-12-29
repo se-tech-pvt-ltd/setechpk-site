@@ -3,10 +3,16 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft, CheckCircle, Code2, Database, Layout, Smartphone } from "lucide-react";
 import { Link } from "react-router-dom";
+import { SEO } from "@/components/SEO";
 
 export default function FreshBasket() {
     return (
         <div className="overflow-hidden">
+            <SEO
+                title="Fresh Basket Case Study - E-Commerce & Logistics Platform"
+                description="How SE TECH built Fresh Basket's custom grocery e-commerce app, real-time inventory system, and delivery routing platform with React Native, Node.js, PostgreSQL, and AWS."
+                keywords="Fresh Basket, e-commerce case study, grocery delivery app, SE TECH case study"
+            />
             {/* Hero */}
             <section className="bg-green-50 py-12 lg:py-20">
                 <div className="container-width">

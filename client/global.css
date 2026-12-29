@@ -90,7 +90,7 @@
 
 @layer utilities {
   .glass {
-    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-sm;
+    @apply bg-white/85 backdrop-blur-md border-b border-slate-200/70 shadow-sm;
   }
 
   .glass-dark {
@@ -107,5 +107,14 @@
 
   .container-width {
     @apply container mx-auto px-4 max-w-6xl;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

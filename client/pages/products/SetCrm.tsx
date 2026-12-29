@@ -35,7 +35,7 @@ export default function SetCrm() {
             id: "dashboard-main",
             title: "Operations Command Center",
             subtitle: "Unified Dashboard",
-            imagePath: "/crm/Dashboard .png",
+            imagePath: "/crm/dashboard.webp",
             category: "Dashboard & KPIs",
             description: "An overview of live operations, task status counters, active requests, and SLA performance charts in real-time.",
             keyPoints: [
@@ -49,7 +49,7 @@ export default function SetCrm() {
             id: "dashboard-widget",
             title: "Modular Workspace Builder",
             subtitle: "Widget Customization",
-            imagePath: "/crm/Dashboard - Add new widget.png",
+            imagePath: "/crm/dashboard-add-widget.webp",
             category: "Dashboard & KPIs",
             description: "Empower agents to tailor their dashboards. Add, remove, or rearrange real-time analytical modules with drag-and-drop ease.",
             keyPoints: [
@@ -63,7 +63,7 @@ export default function SetCrm() {
             id: "kyc-directory",
             title: "Onboarding & Compliance Portal",
             subtitle: "KYC Compliance Hub",
-            imagePath: "/crm/Customers - KYC.png",
+            imagePath: "/crm/customers-kyc.webp",
             category: "KYC & Directory",
             description: "Directly manage customer compliance. Keep track of tiered onboarding approvals, verify documents, and review safety scores.",
             keyPoints: [
@@ -77,7 +77,7 @@ export default function SetCrm() {
             id: "customer-dossier",
             title: "Complete Client 360° Profile",
             subtitle: "Customer Profile",
-            imagePath: "/crm/Customer - Full Details.png",
+            imagePath: "/crm/customer-full-details.webp",
             category: "KYC & Directory",
             description: "A comprehensive view of active status, KYC progress, communication timeline, risk profiles, and active tags.",
             keyPoints: [
@@ -91,7 +91,7 @@ export default function SetCrm() {
             id: "customer-balances",
             title: "Direct Account Reconciliation",
             subtitle: "Accounts Workspace",
-            imagePath: "/crm/Customer - Accounts.png",
+            imagePath: "/crm/customer-accounts.webp",
             category: "Financial Control",
             description: "Monitor linked checking, savings, and credit accounts. Review real-time balances, pending amounts, and block accounts instantly.",
             keyPoints: [
@@ -105,7 +105,7 @@ export default function SetCrm() {
             id: "customer-cards",
             title: "Card Lifecycle Operations",
             subtitle: "Cards Management",
-            imagePath: "/crm/Customer - Cards.png",
+            imagePath: "/crm/customer-cards.webp",
             category: "Financial Control",
             description: "Track card token status, card details, spending parameters, and trigger freezes or re-orders.",
             keyPoints: [
@@ -119,7 +119,7 @@ export default function SetCrm() {
             id: "customer-linked-tickets",
             title: "Customer Support History Tracker",
             subtitle: "Linked Tickets",
-            imagePath: "/crm/Customer - Linked Complaints.png",
+            imagePath: "/crm/customer-linked-complaints.webp",
             category: "Service Desk",
             description: "Correlate customer complaints, open tickets, and ticket history directly inside the client profile.",
             keyPoints: [
@@ -133,7 +133,7 @@ export default function SetCrm() {
             id: "ticket-create",
             title: "Accelerated Case Registration",
             subtitle: "Ticket Creation",
-            imagePath: "/crm/Complaint - Creation.png",
+            imagePath: "/crm/complaint-creation.webp",
             category: "Service Desk",
             description: "Standardized templates to register complaints, auto-associating client info to reduce onboarding response times.",
             keyPoints: [
@@ -147,7 +147,7 @@ export default function SetCrm() {
             id: "ticket-details",
             title: "Structured Issue Workspace",
             subtitle: "Ticket Investigation",
-            imagePath: "/crm/Complaint - Details.png",
+            imagePath: "/crm/complaint-details.webp",
             category: "Service Desk",
             description: "An workspace for troubleshooting issues, updating case logs, posting internal team comments, and monitoring resolution progress.",
             keyPoints: [
@@ -161,7 +161,7 @@ export default function SetCrm() {
             id: "workflow-canvas",
             title: "No-Code Automation Canvas",
             subtitle: "Workflow Orchestrator",
-            imagePath: "/crm/workflow creator.png",
+            imagePath: "/crm/workflow-creator.webp",
             category: "Automation",
             description: "Visually construct conditional automation logic, triggers, delays, and action nodes to orchestrate system processes.",
             keyPoints: [
@@ -175,7 +175,7 @@ export default function SetCrm() {
             id: "session-replay",
             title: "Security Auditing & Session Replay",
             subtitle: "Audit Playback",
-            imagePath: "/crm/User - Session Recording for audit.png",
+            imagePath: "/crm/session-recording-audit.webp",
             category: "Compliance & Security",
             description: "Review complete agent actions via secure recordings to ensure audit compliance, check customer details accuracy, and track bugs.",
             keyPoints: [
@@ -195,8 +195,7 @@ export default function SetCrm() {
     const SLIDE_DURATION = 6000; // 6 seconds per slide
 
     useEffect(() => {
-        let interval: NodeJS.Timeout;
-        let startTime = Date.now();
+        const startTime = Date.now();
         let animationFrame: number;
 
         const updateProgress = () => {
@@ -245,7 +244,7 @@ export default function SetCrm() {
             />
 
             {/* Header / Hero Introduction */}
-            <section className="relative pt-24 pb-12 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950">
+            <section className="relative pt-28 pb-12 bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950">
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent"></div>
                 <div className="container mx-auto px-4 relative z-10 max-w-7xl">
                     <div className="max-w-3xl mx-auto text-center">
@@ -276,19 +275,21 @@ export default function SetCrm() {
                                 <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
                                 <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
                                 <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
-                                <span className="ml-2 text-xs text-slate-500 font-semibold tracking-wide bg-slate-950 px-2 py-0.5 rounded border border-slate-850">
+                                <span className="ml-2 text-xs text-slate-400 font-semibold tracking-wide bg-slate-950 px-2 py-0.5 rounded border border-slate-800">
                                     {activeSlide.category}
                                 </span>
                             </div>
                             <div className="flex items-center gap-3">
                                 {/* Slide counter */}
-                                <span className="text-xs text-slate-500 font-bold bg-slate-950/80 px-2.5 py-1 rounded-full border border-slate-800">
+                                <span className="text-xs text-slate-400 font-bold bg-slate-950/80 px-2.5 py-1 rounded-full border border-slate-800">
                                     {currentIndex + 1} / {slides.length}
                                 </span>
                                 {/* Play/Pause Toggle */}
                                 <button
+                                    type="button"
                                     onClick={() => setIsPlaying(!isPlaying)}
                                     className="p-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-slate-200 transition-colors"
+                                    aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
                                     title={isPlaying ? "Pause Slideshow" : "Play Slideshow"}
                                 >
                                     {isPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -297,7 +298,7 @@ export default function SetCrm() {
                         </div>
 
                         {/* Image Viewer with transitions */}
-                        <div className="relative aspect-[16/10] bg-slate-950/95 rounded-2xl overflow-hidden flex items-center justify-center border border-slate-850">
+                        <div className="relative aspect-[16/10] bg-slate-950/95 rounded-2xl overflow-hidden flex items-center justify-center border border-slate-800">
                             <AnimatePresence mode="wait">
                                 <motion.div
                                     key={activeSlide.id}
@@ -322,17 +323,20 @@ export default function SetCrm() {
                                 variant="outline"
                                 size="icon"
                                 onClick={handlePrev}
-                                className="rounded-full border-slate-800 hover:bg-slate-800/80 text-slate-300"
+                                aria-label="Previous slide"
+                                className="rounded-full border-slate-800 bg-transparent hover:bg-slate-800/80 text-slate-300"
                             >
                                 <ChevronLeft className="h-5 w-5" />
                             </Button>
 
                             {/* Dots / Indicators */}
                             <div className="flex items-center gap-1.5 max-w-[50%] overflow-x-auto py-1 px-2 no-scrollbar">
-                                {slides.map((_, idx) => (
+                                {slides.map((s, idx) => (
                                     <button
-                                        key={idx}
+                                        key={s.id}
+                                        type="button"
                                         onClick={() => handleDotClick(idx)}
+                                        aria-label={`Go to slide ${idx + 1}: ${s.title}`}
                                         className={`h-2 rounded-full transition-all duration-300 ${
                                             idx === currentIndex 
                                                 ? "w-6 bg-primary" 
@@ -346,7 +350,8 @@ export default function SetCrm() {
                                 variant="outline"
                                 size="icon"
                                 onClick={handleNext}
-                                className="rounded-full border-slate-800 hover:bg-slate-800/80 text-slate-300"
+                                aria-label="Next slide"
+                                className="rounded-full border-slate-800 bg-transparent hover:bg-slate-800/80 text-slate-300"
                             >
                                 <ChevronRight className="h-5 w-5" />
                             </Button>
@@ -422,7 +427,7 @@ export default function SetCrm() {
                         <div className="bg-slate-900/40 border border-slate-800/50 rounded-3xl p-5 text-center">
                             <h4 className="text-xs font-bold text-slate-300 mb-1">Want to customize components?</h4>
                             <p className="text-[11px] text-slate-500 mb-3">Request sandbox credentials to design modules manually.</p>
-                            <Button size="sm" className="w-full rounded-full bg-slate-850 hover:bg-slate-800 border border-slate-850 text-slate-200 text-xs font-medium" asChild>
+                            <Button size="sm" className="w-full rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-medium" asChild>
                                 <Link to="/contact">Book Sandbox Demo <ArrowRight className="ml-1.5 h-3 w-3" /></Link>
                             </Button>
                         </div>
@@ -436,7 +441,7 @@ export default function SetCrm() {
                     <div className="text-center max-w-2xl mx-auto mb-16">
                         <h2 className="text-3xl font-bold mb-4">Complete Compliance & Automations</h2>
                         <p className="text-slate-400 text-sm">
-                            Explore why leading fintech platforms, digital banks, and customer services use SetCRM to scale workflows.
+                            Designed for fintech platforms, financial services, and compliance-driven customer operations teams.
                         </p>
                     </div>
 
@@ -505,7 +510,7 @@ export default function SetCrm() {
                             },
                             {
                                 question: "What audit tools are available for compliance checks?",
-                                answer: "SetCRM logs all customer support tickets and includes high-fidelity Session Replay. Compliance officers can search timelines and replay exact agent sessions to ensure strict adherence to GDPR and internal security guidelines."
+                                answer: "SetCRM logs all customer support tickets and includes high-fidelity Session Replay. Compliance officers can search timelines and replay agent sessions to support internal security reviews and audit compliance workflows."
                             },
                             {
                                 question: "Can we build workflow automations visually?",
@@ -586,7 +591,7 @@ export default function SetCrm() {
                                 "name": "What audit tools are available for compliance checks?",
                                 "acceptedAnswer": {
                                     "@type": "Answer",
-                                    "text": "SetCRM logs all customer support tickets and includes high-fidelity Session Replay. Compliance officers can search timelines and replay exact agent sessions to ensure strict adherence to GDPR and internal security guidelines."
+                                    "text": "SetCRM logs all customer support tickets and includes high-fidelity Session Replay. Compliance officers can search timelines and replay agent sessions to support internal security reviews and audit compliance workflows."
                                 }
                             },
                             {
