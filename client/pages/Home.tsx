@@ -132,9 +132,13 @@ export default function Home() {
                 </span>
               </div>
               <img
-                src="/screenshots/setconneq-agent-workspace.webp"
+                src="/screenshots/setconneq-agent-workspace-1024w.webp"
+                srcSet="/screenshots/setconneq-agent-workspace-640w.webp 640w, /screenshots/setconneq-agent-workspace-1024w.webp 1024w, /screenshots/setconneq-agent-workspace.webp 1600w"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 92vw, 1024px"
+                width={1600}
+                height={1000}
                 alt="SETCONNEQ unified agent workspace with live voice softphone, WhatsApp, Web Chat, and embedded SetCRM KYC panel"
-                className="w-full h-auto block object-cover object-top"
+                className="w-full h-auto block"
               />
             </div>
           </motion.div>
@@ -159,11 +163,16 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-8">
             {/* SETCONNEQ Card */}
             <Card className="overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-lg transition-all flex flex-col">
-              <div className="aspect-video bg-slate-50 border-b border-slate-200 overflow-hidden">
+              <div className="aspect-[16/10] bg-slate-50 border-b border-slate-200 overflow-hidden">
                 <img
-                  src="/screenshots/setconneq-ivr-designer.webp"
+                  src="/screenshots/setconneq-ivr-designer-640w.webp"
+                  srcSet="/screenshots/setconneq-ivr-designer-640w.webp 640w, /screenshots/setconneq-ivr-designer-1024w.webp 1024w, /screenshots/setconneq-ivr-designer.webp 1600w"
+                  sizes="(max-width: 1024px) 100vw, 540px"
+                  width={1600}
+                  height={1000}
+                  loading="lazy"
                   alt="SETCONNEQ visual IVR Designer showing English and Urdu call flow routing"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-auto block"
                 />
               </div>
               <CardContent className="p-6 sm:p-8 flex flex-col flex-grow">
@@ -202,11 +211,16 @@ export default function Home() {
 
             {/* SetCRM Card */}
             <Card className="overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-lg transition-all flex flex-col">
-              <div className="aspect-video bg-slate-50 border-b border-slate-200 overflow-hidden">
+              <div className="aspect-[16/10] bg-slate-50 border-b border-slate-200 overflow-hidden flex items-center justify-center p-2">
                 <img
-                  src="/crm/dashboard.webp"
+                  src="/crm/dashboard-640w.webp"
+                  srcSet="/crm/dashboard-640w.webp 640w, /crm/dashboard-1024w.webp 1024w, /crm/dashboard.webp 1600w"
+                  sizes="(max-width: 1024px) 100vw, 540px"
+                  width={1600}
+                  height={699}
+                  loading="lazy"
                   alt="SetCRM operations dashboard with KPI summary cards, sales funnel, and agent charts"
-                  className="w-full h-full object-cover object-top"
+                  className="w-full h-auto block rounded-lg shadow-sm border border-slate-200/70"
                 />
               </div>
               <CardContent className="p-6 sm:p-8 flex flex-col flex-grow">

@@ -29,11 +29,15 @@ export default function Products() {
           {/* SET CRM */}
           <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div className="order-2 lg:order-1">
-              <div className="relative rounded-xl overflow-hidden shadow-xl border border-slate-200 bg-white aspect-video group">
+              <div className="relative rounded-xl overflow-hidden shadow-xl border border-slate-200 bg-slate-50 aspect-[16/10] flex items-center justify-center p-3 group">
                 <img
-                  src="/crm/dashboard.webp"
+                  src="/crm/dashboard-640w.webp"
+                  srcSet="/crm/dashboard-640w.webp 640w, /crm/dashboard-1024w.webp 1024w, /crm/dashboard.webp 1600w"
+                  sizes="(max-width: 1024px) 100vw, 540px"
+                  width={1600}
+                  height={699}
                   alt="SetCRM live operations dashboard"
-                  className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                  className="w-full h-auto block rounded-lg shadow-sm border border-slate-200/70 group-hover:scale-[1.02] transition-transform duration-500"
                 />
               </div>
             </div>
@@ -97,11 +101,15 @@ export default function Products() {
               </div>
             </div>
             <div>
-              <div className="relative rounded-xl overflow-hidden shadow-xl border border-slate-200 bg-white aspect-video group">
+              <div className="relative rounded-xl overflow-hidden shadow-xl border border-slate-200 bg-white aspect-[16/10] group">
                 <img
-                  src="/screenshots/setconneq-agent-workspace.webp"
+                  src="/screenshots/setconneq-agent-workspace-640w.webp"
+                  srcSet="/screenshots/setconneq-agent-workspace-640w.webp 640w, /screenshots/setconneq-agent-workspace-1024w.webp 1024w, /screenshots/setconneq-agent-workspace.webp 1600w"
+                  sizes="(max-width: 1024px) 100vw, 540px"
+                  width={1600}
+                  height={1000}
                   alt="SETCONNEQ unified agent workspace with live voice softphone, Web Chat, WhatsApp, and embedded SetCRM KYC panel"
-                  className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                  className="w-full h-auto block group-hover:scale-[1.02] transition-transform duration-500"
                 />
               </div>
             </div>

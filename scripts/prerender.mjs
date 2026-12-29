@@ -397,11 +397,19 @@ async function run() {
   const template = fs.readFileSync(path.join(distDir, "index.html"), "utf8");
   const { render } = await import(pathToFileURL(ssrEntry).href);
 
-  // Extract asset tags (<script type="module" ...>, <link rel="modulepreload" ...>, <link rel="stylesheet" ...>)
+  // Extract script/preload tags and inline the single small compiled CSS file to eliminate render-blocking CSS
   const assetTagsMatch = template.match(
     /(?:<script type="module"[^>]*><\/script>\s*|<link rel="modulepreload"[^>]*>\s*|<link rel="stylesheet"[^>]*>\s*)+/,
   );
-  const assetTags = assetTagsMatch ? assetTagsMatch[0].trim() : "";
+  let assetTags = assetTagsMatch ? assetTagsMatch[0].trim() : "";
+  const cssLinkMatch = assetTags.match(/<link[^>]+rel="stylesheet"[^>]+href="(\/assets\/[^"]+\.css)"[^>]*>/);
+  if (cssLinkMatch) {
+    const cssPath = path.join(distDir, cssLinkMatch[1].replace(/^\//, ""));
+    if (fs.existsSync(cssPath)) {
+      const cssContent = fs.readFileSync(cssPath, "utf8");
+      assetTags = assetTags.replace(cssLinkMatch[0], `<style>${cssContent}</style>`);
+    }
+  }
 
   for (const route of ROUTES) {
     const appHtml = render(route.path);

@@ -120,9 +120,14 @@ export default function About() {
 
             <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-lg">
               <img
-                src="/screenshots/setconneq-agent-workspace.webp"
+                src="/screenshots/setconneq-agent-workspace-640w.webp"
+                srcSet="/screenshots/setconneq-agent-workspace-640w.webp 640w, /screenshots/setconneq-agent-workspace-1024w.webp 1024w, /screenshots/setconneq-agent-workspace.webp 1600w"
+                sizes="(max-width: 1024px) 100vw, 540px"
+                width={1600}
+                height={1000}
+                loading="lazy"
                 alt="SETCONNEQ agent workspace with embedded SetCRM KYC panel"
-                className="w-full h-auto block object-cover object-top"
+                className="w-full h-auto block"
               />
             </div>
           </div>

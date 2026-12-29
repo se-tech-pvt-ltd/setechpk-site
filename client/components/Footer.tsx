@@ -12,9 +12,9 @@ export function Footer() {
           <div className="space-y-4">
             <Link to="/" className="inline-flex items-center space-x-2" aria-label="SE TECH Home">
               <img
-                src="/logo.png"
+                src="/logo.webp"
                 alt="SE TECH Logo"
-                width={103}
+                width={102}
                 height={32}
                 className="h-8 w-auto brightness-0 invert"
               />

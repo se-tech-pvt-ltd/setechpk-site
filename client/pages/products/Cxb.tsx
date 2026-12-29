@@ -45,16 +45,24 @@ export default function Cxb() {
           <div className="mt-12 grid lg:grid-cols-2 gap-6 max-w-6xl mx-auto">
             <div className="rounded-2xl overflow-hidden border border-slate-800 bg-white shadow-2xl">
               <img
-                src="/screenshots/setconneq-agent-workspace.webp"
+                src="/screenshots/setconneq-agent-workspace-640w.webp"
+                srcSet="/screenshots/setconneq-agent-workspace-640w.webp 640w, /screenshots/setconneq-agent-workspace-1024w.webp 1024w, /screenshots/setconneq-agent-workspace.webp 1600w"
+                sizes="(max-width: 1024px) 100vw, 540px"
+                width={1600}
+                height={1000}
                 alt="SETCONNEQ unified agent workspace with live voice softphone, Web Chat, WhatsApp, and embedded SetCRM KYC panel"
-                className="w-full h-auto block object-cover object-top"
+                className="w-full h-auto block"
               />
             </div>
             <div className="rounded-2xl overflow-hidden border border-slate-800 bg-white shadow-2xl">
               <img
-                src="/screenshots/setconneq-ivr-designer.webp"
+                src="/screenshots/setconneq-ivr-designer-640w.webp"
+                srcSet="/screenshots/setconneq-ivr-designer-640w.webp 640w, /screenshots/setconneq-ivr-designer-1024w.webp 1024w, /screenshots/setconneq-ivr-designer.webp 1600w"
+                sizes="(max-width: 1024px) 100vw, 540px"
+                width={1600}
+                height={1000}
                 alt="SETCONNEQ visual IVR Designer with English and Urdu call flow routing"
-                className="w-full h-auto block object-cover object-top"
+                className="w-full h-auto block"
               />
             </div>
           </div>
