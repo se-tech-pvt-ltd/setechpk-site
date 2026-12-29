@@ -15,9 +15,9 @@ interface SEOProps {
 }
 
 const SITE_URL = "https://setech.pk";
-const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png?v=2`;
 const DEFAULT_KEYWORDS =
-  "SE TECH, software development Pakistan, software development Dubai, SetCRM, SETCONNEQ, omnichannel contact center, custom software, CRM development, cloud solutions, API integrations";
+  "SE TECH, SETCONNEQ, SetCRM, SetAI, Voice AI agents, omnichannel contact center, banking CRM, KYC CRM, WhatsApp Business API, IVR designer, Pakistan, UAE";
 
 function upsertMeta(key: string, content: string, isProperty = false) {
   const attr = isProperty ? "property" : "name";

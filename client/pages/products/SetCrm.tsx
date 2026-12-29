@@ -217,6 +217,11 @@ const MODULES: ModuleItem[] = [
 
 const FAQS = [
   {
+    question: "What is SetAI inside SetCRM?",
+    answer:
+      "SetAI is SetCRM's built-in AI assistant that lets banking, compliance, and operations teams ask questions in plain language over live Customer 360°, account, complaint, and SLA data without writing SQL or waiting for custom BI reports — respecting role-based access control and KYC permissions.",
+  },
+  {
     question: "What is SetCRM and who is it built for?",
     answer:
       "SetCRM is an enterprise Customer Relationship Management platform engineered by SE TECH for banks, fintechs, microfinance institutions, AMCs, and compliance-driven service operations. It combines Customer 360° profiles, KYC verification, accounts and cards management, complaint SLA tracking, visual workflow automation, and session replay audits in one workspace.",
@@ -349,8 +354,8 @@ export default function SetCrm() {
     <div className="bg-background text-foreground overflow-x-hidden">
       <SEO
         title="SetCRM - Banking, Fintech & Compliance CRM Platform"
-        description="SetCRM unifies KYC verification, Customer 360° profiles, bank accounts & cards management, 4-level SLA complaint escalations, visual workflow automation, and privacy-masked session replay audits."
-        keywords="SetCRM, banking CRM, fintech CRM Pakistan, KYC CRM, complaint management system, TAT escalation CRM, workflow automation CRM, session replay audit, SE TECH"
+        description="SetCRM unifies SetAI natural-language data querying, KYC verification, Customer 360° profiles, bank accounts & cards management, 4-level SLA complaint escalations, visual workflow automation, and privacy-masked session replay audits."
+        keywords="SetCRM, SetAI, banking CRM, fintech CRM Pakistan, KYC CRM, complaint management system, TAT escalation CRM, workflow automation CRM, session replay audit, SE TECH"
       />
 
       {/* Hero Section */}
@@ -376,7 +381,7 @@ export default function SetCrm() {
             <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
               SetCRM helps banks, fintechs, and regulated service teams manage KYC verification,
               accounts &amp; cards, 4-level SLA escalations, no-code workflows, and privacy-masked
-              session audits — without juggling disconnected tools.
+              session audits — with <strong className="font-semibold text-slate-900">SetAI</strong> for instant natural-language data querying.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -437,7 +442,7 @@ export default function SetCrm() {
         <div className="container-width">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             {[
-              { value: "6", label: "Core Operational Modules", sub: "From KYC to Audit Replay" },
+              { value: "SetAI", label: "Natural-Language Querying", sub: "Ask live CRM & SLA data" },
               { value: "4-Level", label: "TAT Escalation Tracking", sub: "Live overdue timers" },
               { value: "No-Code", label: "Workflow Orchestrator", sub: "Trigger → Condition → Action" },
               { value: "Masked", label: "Session Replay Audits", sub: "Sensitive inputs hidden" },

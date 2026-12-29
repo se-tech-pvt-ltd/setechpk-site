@@ -1,9 +1,9 @@
 # SE TECH (Pvt) Ltd
 
-> Technology solutions company serving Pakistan, UAE, and international clients with custom software engineering, workflow automation, SetCRM, and SETCONNEQ AI omnichannel contact center.
+> AI-native SaaS product company building two integrated customer-operations platforms for high-growth teams and regulated enterprises in Pakistan and MENA: SETCONNEQ (omnichannel contact center with Voice AI agents) and SetCRM (banking & compliance CRM with SetAI).
 
 - Website: https://setech.pk
-- Flagship Product (Omnichannel Contact Center): https://setconneq.com
+- Omnichannel Product Site: https://setconneq.com
 - Email: info@setech.pk
 - Phone: +92 333 2413454
 - LinkedIn: https://www.linkedin.com/company/se-tech-pvt
@@ -12,16 +12,17 @@
 ## Products
 
 - **SETCONNEQ (formerly CXB)** — https://setconneq.com (Overview: https://setech.pk/products/cxb)
-  AI-powered omnichannel contact center uniting Voice/SIP trunks, ACD queues, Visual IVR Designer (English & Urdu), Official WhatsApp Business API (WABA), Website Live Chat, Email, Facebook, and Instagram, plus Supervisor Listen/Whisper/Barge, HD recording, and bilingual AI Interaction Ratings. Available in cloud and on-premise deployments.
+  AI-powered omnichannel contact center uniting bilingual English & Urdu Voice AI agents over SIP with deterministic Visual IVR Designer (en-US/ur-PK) fallback and warm handoff, ACD queues, HD call recording, Supervisor Listen/Whisper/Barge, Official WhatsApp Business API (WABA), Website Live Chat, Email, Facebook, Instagram, and AI Interaction Ratings. Supports cloud, private-VPC, and on-premise deployments.
 - **SetCRM** — https://setech.pk/products/set-crm
-  Enterprise CRM for banking, fintech, and compliance-driven operations featuring KYC onboarding, Customer 360° profiles, Accounts & Cards management, SLA complaint ticketing, no-code visual workflow automation, and session replay audits.
+  Enterprise CRM for banks, fintechs, AMCs, and compliance-driven operations featuring **SetAI** (natural-language querying of live customer, account, complaint, and SLA data with RBAC and PII masking), Customer 360° profiles, time-boxed KYC verification, Accounts & Cards lifecycle controls, guided complaint intake with 4-level turnaround-time (TAT) escalations, no-code Trigger–Condition–Action workflows, and privacy-masked session replay audits.
 
-## Services & Case Studies
+## Key Pages
 
-- Services: https://setech.pk/services (Custom Software, CRM/ERP, Web & Mobile Apps, Cloud & DevOps, API Integrations, Dedicated Teams, UI/UX Design, Support & Maintenance)
-- Integrations: https://setech.pk/integrations (Zapier, Make.com, n8n, REST/GraphQL APIs)
-- Fresh Basket Case Study: https://setech.pk/projects/fresh-basket
-- ApplyNext CRM Case Study: https://setech.pk/projects/applynext-crm
-- Contact: https://setech.pk/contact
+- Products Suite: https://setech.pk/products
+- SetCRM & SetAI: https://setech.pk/products/set-crm
+- SETCONNEQ & Voice AI Overview: https://setech.pk/products/cxb
+- Product Integrations: https://setech.pk/integrations (SIP trunks, WhatsApp Cloud API, core banking APIs, webhooks, n8n, Zapier, Make.com)
+- About SE TECH: https://setech.pk/about
+- Book a Demo: https://setech.pk/contact
 - Privacy Policy: https://setech.pk/privacy-policy
 - Terms of Service: https://setech.pk/terms

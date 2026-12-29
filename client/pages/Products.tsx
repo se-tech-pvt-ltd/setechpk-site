@@ -9,8 +9,8 @@ export default function Products() {
     <div className="overflow-hidden">
       <SEO
         title="Our Products - SetCRM & SETCONNEQ Omnichannel"
-        description="Explore SE TECH's SaaS platforms: SetCRM for compliance-driven CRM, KYC, accounts, cards, and workflow automation, and SETCONNEQ for AI omnichannel contact center operations."
-        keywords="SetCRM, SETCONNEQ, CXB platform, CRM software, omnichannel contact center, WhatsApp Business API, IVR designer, workflow automation, KYC CRM"
+        description="Explore SE TECH's two AI SaaS products: SETCONNEQ (omnichannel contact center with Voice AI agents, visual IVR, WhatsApp & chat) and SetCRM (banking & compliance CRM with SetAI)."
+        keywords="SETCONNEQ, SetCRM, SetAI, Voice AI agents, omnichannel contact center, banking CRM, WhatsApp Business API, IVR designer, KYC CRM"
       />
       {/* Hero */}
       <section className="bg-secondary/30 py-12 lg:py-20">
@@ -45,10 +45,10 @@ export default function Products() {
               </p>
               <ul className="space-y-2 mb-6">
                 {[
+                  "SetAI Natural-Language Querying of Live CRM & SLA Data",
                   "KYC Onboarding & Customer 360° Profiles",
-                  "Accounts, Cards & SLA Ticketing",
-                  "No-Code Visual Workflow Creator",
-                  "Session Replay Audit Trails",
+                  "Accounts, Cards & 4-Level Complaint TAT Escalations",
+                  "No-Code Workflows & Privacy-Masked Session Replay Audits",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2 text-sm">
                     <CheckCircle className="h-4 w-4 text-primary" />
@@ -74,10 +74,10 @@ export default function Products() {
               </p>
               <ul className="space-y-2 mb-6">
                 {[
-                  "Voice, SIP Trunks, ACD Queues & Visual IVR Designer",
+                  "Bilingual English & Urdu Voice AI Agents + Visual IVR Designer",
                   "Official Multi-Agent WhatsApp Business API (WABA)",
-                  "24/7 English & Urdu AI Bot + AI Interaction Ratings",
-                  "Supervisor Listen / Whisper / Barge & HD Recording",
+                  "Web Live Chat, Email, Facebook & Instagram in One Desk",
+                  "Supervisor Listen / Whisper / Barge & AI Interaction Ratings",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2 text-sm">
                     <CheckCircle className="h-4 w-4 text-orange-600" />

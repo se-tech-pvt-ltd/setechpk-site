@@ -20,7 +20,7 @@ export function Footer() {
               />
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed">
-              Empowering businesses with custom software, cloud integrations, SetCRM, and SETCONNEQ AI omnichannel contact center solutions.
+              SaaS product company building SETCONNEQ (AI omnichannel contact center) and SetCRM (banking &amp; compliance CRM with SetAI).
             </p>
             <div className="flex items-center space-x-4">
               <a
@@ -44,23 +44,10 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Products */}
           <div>
-            <h4 className="font-bold text-white mb-4">Company</h4>
+            <h4 className="font-bold text-white mb-4">Products</h4>
             <ul className="space-y-2 text-sm text-slate-400">
-              <li><Link to="/about" className="hover:text-primary transition-colors">About Us</Link></li>
-              <li><Link to="/services" className="hover:text-primary transition-colors">Services</Link></li>
-              <li><Link to="/products" className="hover:text-primary transition-colors">Products</Link></li>
-              <li><Link to="/projects" className="hover:text-primary transition-colors">Case Studies</Link></li>
-              <li><Link to="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
-            </ul>
-          </div>
-
-          {/* Products & Services */}
-          <div>
-            <h4 className="font-bold text-white mb-4">Products &amp; Services</h4>
-            <ul className="space-y-2 text-sm text-slate-400">
-              <li><Link to="/products/set-crm" className="hover:text-primary transition-colors">SetCRM Platform</Link></li>
               <li>
                 <a
                   href="https://setconneq.com"
@@ -71,9 +58,21 @@ export function Footer() {
                   SETCONNEQ Omnichannel <ExternalLink className="h-3 w-3" />
                 </a>
               </li>
-              <li><Link to="/services" className="hover:text-primary transition-colors">Custom Development</Link></li>
-              <li><Link to="/services" className="hover:text-primary transition-colors">Cloud &amp; DevOps</Link></li>
+              <li><Link to="/products/set-crm" className="hover:text-primary transition-colors">SetCRM Platform</Link></li>
+              <li><Link to="/products/cxb" className="hover:text-primary transition-colors">Voice AI &amp; IVR Overview</Link></li>
+              <li><Link to="/products" className="hover:text-primary transition-colors">Compare Suite</Link></li>
               <li><Link to="/integrations" className="hover:text-primary transition-colors">Integrations</Link></li>
+            </ul>
+          </div>
+
+          {/* Company */}
+          <div>
+            <h4 className="font-bold text-white mb-4">Company</h4>
+            <ul className="space-y-2 text-sm text-slate-400">
+              <li><Link to="/about" className="hover:text-primary transition-colors">About SE TECH</Link></li>
+              <li><Link to="/contact" className="hover:text-primary transition-colors">Book a Demo</Link></li>
+              <li><Link to="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
+              <li><Link to="/terms" className="hover:text-primary transition-colors">Terms of Service</Link></li>
             </ul>
           </div>
 

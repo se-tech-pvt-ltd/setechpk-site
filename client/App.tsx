@@ -10,13 +10,9 @@ import { Layout } from "@/components/Layout";
 
 const Home = lazy(() => import("@/pages/Home"));
 const About = lazy(() => import("@/pages/About"));
-const Services = lazy(() => import("@/pages/Services"));
 const Products = lazy(() => import("@/pages/Products"));
 const SetCrm = lazy(() => import("@/pages/products/SetCrm"));
 const Cxb = lazy(() => import("@/pages/products/Cxb"));
-const Projects = lazy(() => import("@/pages/Projects"));
-const FreshBasket = lazy(() => import("@/pages/projects/FreshBasket"));
-const ApplyNext = lazy(() => import("@/pages/projects/ApplyNext"));
 const Integrations = lazy(() => import("@/pages/Integrations"));
 const Contact = lazy(() => import("@/pages/Contact"));
 const PrivacyPolicy = lazy(() => import("@/pages/PrivacyPolicy"));
@@ -41,19 +37,22 @@ const App = () => (
           <Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/services" element={<Services />} />
               <Route path="/products" element={<Products />} />
               <Route path="/products/set-crm" element={<SetCrm />} />
               <Route path="/products/cxb" element={<Cxb />} />
-              <Route path="/projects" element={<Projects />} />
-              <Route path="/projects/fresh-basket" element={<FreshBasket />} />
-              <Route path="/projects/applynext-crm" element={<ApplyNext />} />
               <Route path="/integrations" element={<Integrations />} />
+              <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
               <Route path="/terms" element={<TermsOfService />} />
+
+              {/* Legacy agency URLs redirected cleanly to product pages */}
+              <Route path="/services" element={<Navigate to="/products" replace />} />
+              <Route path="/projects" element={<Navigate to="/products" replace />} />
+              <Route path="/projects/fresh-basket" element={<Navigate to="/products" replace />} />
+              <Route path="/projects/applynext-crm" element={<Navigate to="/products/set-crm" replace />} />
+
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

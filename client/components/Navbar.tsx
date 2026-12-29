@@ -29,10 +29,8 @@ export function Navbar({ darkHero = false }: NavbarProps) {
   const useLightText = darkHero && !scrolled && !isOpen;
 
   const navLinks = [
-    { name: "SetCRM", href: "/products/set-crm" },
-    { name: "Services", href: "/services" },
     { name: "Products", href: "/products" },
-    { name: "Projects", href: "/projects" },
+    { name: "SetCRM", href: "/products/set-crm" },
     { name: "Integrations", href: "/integrations" },
     { name: "About", href: "/about" },
   ];
@@ -40,9 +38,7 @@ export function Navbar({ darkHero = false }: NavbarProps) {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled || isOpen
-          ? "glass py-3"
-          : "bg-transparent py-5"
+        scrolled || isOpen ? "glass py-3" : "bg-transparent py-5"
       }`}
     >
       <div className="container-width">
@@ -58,7 +54,7 @@ export function Navbar({ darkHero = false }: NavbarProps) {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-7">
+          <div className="hidden lg:flex items-center space-x-8">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.href;
               return (
@@ -94,7 +90,7 @@ export function Navbar({ darkHero = false }: NavbarProps) {
           <div className="flex items-center gap-4">
             <Button className="hidden lg:flex rounded-full px-6" asChild>
               <Link to="/contact">
-                Get Started <ChevronRight className="ml-2 h-4 w-4" />
+                Book a Demo <ChevronRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
 
@@ -145,7 +141,7 @@ export function Navbar({ darkHero = false }: NavbarProps) {
                 SETCONNEQ Omnichannel <ExternalLink className="h-4 w-4" />
               </a>
               <Button className="w-full rounded-full mt-4" asChild>
-                <Link to="/contact">Get Started</Link>
+                <Link to="/contact">Book a Demo</Link>
               </Button>
             </div>
           </motion.div>

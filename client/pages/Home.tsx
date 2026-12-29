@@ -1,373 +1,420 @@
-import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle, Code2, ExternalLink, Layers, Rocket, Shield, Users, Zap, BarChart3, Globe } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  ArrowRight,
+  Bot,
+  CheckCircle2,
+  ExternalLink,
+  GitBranch,
+  Globe,
+  Landmark,
+  MessageSquare,
+  PhoneCall,
+  ShieldCheck,
+  Sparkles,
+  Workflow,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-
+import { Card, CardContent } from "@/components/ui/card";
 import { StructuredData } from "@/components/StructuredData";
 import { SEO } from "@/components/SEO";
 
 export default function Home() {
-    const fadeInUp = {
-        hidden: { opacity: 0, y: 20 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }
-    };
+  const fadeInUp = {
+    hidden: { opacity: 0, y: 18 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  };
 
-    const staggerContainer = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1
-            }
-        }
-    };
+  return (
+    <div className="overflow-x-hidden">
+      <SEO
+        title="SE TECH - AI Omnichannel Contact Center & Enterprise CRM"
+        description="SE TECH (Pvt) Ltd builds two integrated AI SaaS platforms: SETCONNEQ (omnichannel contact center with Voice AI agents, visual IVR, WhatsApp & chat) and SetCRM (banking & compliance CRM with SetAI)."
+        keywords="SE TECH, SETCONNEQ, SetCRM, SetAI, Voice AI agents, omnichannel contact center, banking CRM, KYC CRM, WhatsApp Business API, IVR designer, Pakistan, UAE"
+        ogType="website"
+      />
+      <StructuredData />
 
-    return (
-        <div className="overflow-hidden">
-            <SEO
-                title="SE TECH - Technology Solutions That Drive Success"
-                description="Leading software development company in Pakistan & Dubai. Custom software, CRM/ERP development, web & mobile apps, cloud solutions, and API integrations. Transform your business with cutting-edge technology."
-                keywords="software development Pakistan, software development Dubai, custom software development, CRM development, ERP development, web application development, mobile app development, cloud solutions, API integrations, SE TECH, technology solutions Pakistan"
-                ogType="website"
-            />
-            <StructuredData />
-            {/* Hero Section */}
-            <section className="relative min-h-[60vh] flex items-center pt-4 overflow-hidden">
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-background to-background"></div>
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-blue-500/5 via-background to-background"></div>
+      {/* Hero Section — Pure Product Suite */}
+      <section className="relative pt-10 pb-16 lg:pt-14 lg:pb-20 overflow-hidden bg-gradient-to-b from-orange-50/55 via-white to-white">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(234,88,12,0.10),_transparent_55%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(15,23,42,0.04),_transparent_55%)]" />
 
-                <div className="container-width relative z-10">
-                    <div className="grid lg:grid-cols-2 gap-8 items-center">
-                        <motion.div
-                            initial="hidden"
-                            animate="visible"
-                            variants={staggerContainer}
-                            className="space-y-5"
-                        >
-                            <motion.div variants={fadeInUp} className="inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium text-primary bg-primary/10">
-                                <Rocket className="mr-2 h-3 w-3" />
-                                Innovating the Future
-                            </motion.div>
+        <div className="container-width relative z-10">
+          <div className="max-w-3xl mx-auto text-center space-y-5">
+            <motion.div initial="hidden" animate="visible" variants={fadeInUp}>
+              <Badge
+                variant="outline"
+                className="border-primary/30 bg-white/80 text-primary px-3.5 py-1 text-xs font-semibold tracking-wide"
+              >
+                <Sparkles className="mr-1.5 h-3.5 w-3.5" />
+                AI Customer-Operations Product Suite
+              </Badge>
+            </motion.div>
 
-                            <motion.h1 variants={fadeInUp} className="text-3xl lg:text-5xl font-bold tracking-tight leading-tight">
-                                Technology Solutions <br />
-                                <span className="text-gradient">That Drive Success</span>
-                            </motion.h1>
+            <motion.h1
+              initial="hidden"
+              animate="visible"
+              variants={fadeInUp}
+              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08]"
+            >
+              Omnichannel Contact Center &amp;{" "}
+              <span className="text-gradient">Enterprise CRM</span>
+            </motion.h1>
 
-                            <motion.p variants={fadeInUp} className="text-lg text-muted-foreground leading-relaxed max-w-lg">
-                                We craft digital experiences that transform businesses. From custom software to enterprise solutions, we are your partner in innovation.
-                            </motion.p>
+            <motion.p
+              initial="hidden"
+              animate="visible"
+              variants={fadeInUp}
+              className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed"
+            >
+              SE TECH builds two AI-native SaaS platforms that work as one suite:
+              <strong className="font-semibold text-slate-900"> SETCONNEQ</strong> for Voice AI,
+              IVR, WhatsApp &amp; chat — and
+              <strong className="font-semibold text-slate-900"> SetCRM</strong> for KYC, accounts,
+              cards, SLA complaints &amp; SetAI data querying.
+            </motion.p>
 
-                            <motion.div variants={fadeInUp} className="flex flex-wrap gap-3">
-                                <Button size="lg" className="rounded-full px-6 h-10 text-sm" asChild>
-                                    <Link to="/contact">Book a Call <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                                </Button>
-                                <Button variant="outline" size="lg" className="rounded-full px-6 h-10 text-sm" asChild>
-                                    <Link to="/products">View Products</Link>
-                                </Button>
-                            </motion.div>
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={fadeInUp}
+              className="flex flex-wrap items-center justify-center gap-3 pt-2"
+            >
+              <Button size="lg" className="rounded-full px-7 h-11 shadow-md shadow-primary/20" asChild>
+                <Link to="/contact">
+                  Book a Product Demo <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                className="rounded-full px-7 h-11 bg-white border-slate-200 hover:bg-slate-50"
+                asChild
+              >
+                <Link to="/products">Explore Both Products</Link>
+              </Button>
+            </motion.div>
 
-                            <motion.div variants={fadeInUp} className="flex items-center gap-6 pt-4 border-t">
-                                <div>
-                                    <div className="text-xl font-bold text-foreground">100+</div>
-                                    <div className="text-xs text-muted-foreground">Projects Delivered</div>
-                                </div>
-                                <div>
-                                    <div className="text-xl font-bold text-foreground">50+</div>
-                                    <div className="text-xs text-muted-foreground">Expert Engineers</div>
-                                </div>
-                                <div>
-                                    <div className="text-xl font-bold text-foreground">99%</div>
-                                    <div className="text-xs text-muted-foreground">Client Satisfaction</div>
-                                </div>
-                            </motion.div>
-                        </motion.div>
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-3 text-xs sm:text-sm text-slate-500">
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 text-primary" /> Voice AI &amp; SetAI Built-In
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 text-primary" /> Cloud, Private VPC &amp; On-Premise
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <CheckCircle2 className="h-4 w-4 text-primary" /> English &amp; Urdu Ready
+              </span>
+            </div>
+          </div>
 
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.8 }}
-                            className="relative hidden lg:block"
-                        >
-                            <div className="relative z-10 rounded-xl overflow-hidden shadow-xl border border-border/50 bg-background/50 backdrop-blur-sm">
-                                <img
-                                    src="/crm/dashboard.webp"
-                                    alt="SetCRM live operations dashboard preview"
-                                    className="w-full h-auto object-cover"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent"></div>
-                            </div>
-
-                            {/* Floating Elements */}
-                            <motion.div
-                                animate={{ y: [0, -15, 0] }}
-                                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                                className="absolute -top-6 -right-6 p-2.5 glass rounded-xl z-20"
-                            >
-                                <BarChart3 className="h-5 w-5 text-primary" />
-                            </motion.div>
-
-                            <motion.div
-                                animate={{ y: [0, 15, 0] }}
-                                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                                className="absolute -bottom-4 -left-4 p-2.5 glass rounded-xl z-20"
-                            >
-                                <Zap className="h-5 w-5 text-yellow-500" />
-                            </motion.div>
-                        </motion.div>
-                    </div>
+          {/* Dual Unified Product Preview */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="mt-10 lg:mt-14 max-w-5xl mx-auto"
+          >
+            <div className="rounded-2xl overflow-hidden bg-white border border-slate-200/90 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.2)]">
+              <div className="flex items-center justify-between px-4 py-2.5 bg-slate-50 border-b border-slate-200/80">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+                  <span className="ml-3 text-[11px] font-medium text-slate-500">
+                    SETCONNEQ Agent Workspace · Live SetCRM Embedded
+                  </span>
                 </div>
-            </section>
-
-            {/* What We Do Overview */}
-            <section className="section-padding bg-secondary/30">
-                <div className="container-width">
-                    <div className="text-center max-w-3xl mx-auto mb-8">
-                        <Badge variant="outline" className="mb-2">What We Do</Badge>
-                        <h2 className="text-2xl lg:text-3xl font-bold mb-3">End-to-End Technology Services</h2>
-                        <p className="text-base text-muted-foreground">
-                            We provide comprehensive software solutions, from custom development to cloud integrations and dedicated teams.
-                        </p>
-                    </div>
-
-                    <div className="grid md:grid-cols-3 gap-6">
-                        {[
-                            {
-                                icon: <Code2 className="h-6 w-6 text-primary" />,
-                                title: "Custom Software",
-                                desc: "Tailored solutions built to address your specific business challenges and goals."
-                            },
-                            {
-                                icon: <Layers className="h-6 w-6 text-primary" />,
-                                title: "Cloud & Integrations",
-                                desc: "Seamlessly connect your systems and leverage the power of the cloud."
-                            },
-                            {
-                                icon: <Users className="h-6 w-6 text-primary" />,
-                                title: "Dedicated Teams",
-                                desc: "Extend your workforce with our skilled developers and technical experts."
-                            }
-                        ].map((item, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ delay: index * 0.1 }}
-                                viewport={{ once: true }}
-                                className="bg-background p-6 rounded-xl border shadow-sm hover:shadow-md transition-all"
-                            >
-                                <div className="mb-3">{item.icon}</div>
-                                <h3 className="text-lg font-bold mb-2">{item.title}</h3>
-                                <p className="text-sm text-muted-foreground mb-4">{item.desc}</p>
-                                <Link to="/services" className="text-primary text-sm font-medium hover:underline inline-flex items-center">
-                                    Learn more <ArrowRight className="ml-1 h-3 w-3" />
-                                </Link>
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Products Preview */}
-            <section className="section-padding">
-                <div className="container-width">
-                    <div className="flex flex-col md:flex-row justify-between items-end mb-6 gap-4">
-                        <div className="max-w-2xl">
-                            <Badge variant="outline" className="mb-2">Our Products</Badge>
-                            <h2 className="text-2xl lg:text-3xl font-bold mb-2">Enterprise-Grade Solutions</h2>
-                            <p className="text-base text-muted-foreground">
-                                Powerful SaaS platforms designed to streamline your operations.
-                            </p>
-                        </div>
-                        <Button variant="outline" size="sm" asChild>
-                            <Link to="/products">View All Products</Link>
-                        </Button>
-                    </div>
-
-                    <div className="grid lg:grid-cols-2 gap-6">
-                        <Card className="overflow-hidden border-0 shadow-lg bg-slate-900 text-white">
-                            <div className="grid md:grid-cols-2 h-full">
-                                <div className="p-6 flex flex-col justify-center">
-                                    <h3 className="text-xl font-bold mb-2">SET CRM</h3>
-                                    <p className="text-slate-300 text-sm mb-4">Advanced CRM for automation, workflows, and analytics.</p>
-                                    <ul className="space-y-1 mb-6">
-                                        <li className="flex items-center gap-2 text-xs text-slate-300">
-                                            <CheckCircle className="h-3 w-3 text-primary" /> Automation Workflows
-                                        </li>
-                                        <li className="flex items-center gap-2 text-xs text-slate-300">
-                                            <CheckCircle className="h-3 w-3 text-primary" /> Customer Management
-                                        </li>
-                                    </ul>
-                                    <Button size="sm" className="w-fit" asChild>
-                                        <Link to="/products/set-crm">Explore CRM</Link>
-                                    </Button>
-                                </div>
-                                <div className="bg-slate-800/50 relative min-h-[180px]">
-                                    <img
-                                        src="/crm/workflow-creator.webp"
-                                        alt="SetCRM visual workflow automation canvas"
-                                        className="absolute inset-0 w-full h-full object-cover opacity-85"
-                                    />
-                                </div>
-                            </div>
-                        </Card>
-
-                        <Card className="overflow-hidden border-0 shadow-lg bg-orange-900 text-white">
-                            <div className="grid md:grid-cols-2 h-full">
-                                <div className="p-6 flex flex-col justify-center">
-                                    <h3 className="text-xl font-bold mb-2">SETCONNEQ</h3>
-                                    <p className="text-orange-100 text-sm mb-4">AI omnichannel contact center uniting Voice/IVR, WhatsApp Business API, Web Chat, Email, and Social.</p>
-                                    <ul className="space-y-1 mb-6">
-                                        <li className="flex items-center gap-2 text-xs text-orange-100">
-                                            <CheckCircle className="h-3 w-3 text-white" /> Voice, SIP Trunks &amp; IVR Designer
-                                        </li>
-                                        <li className="flex items-center gap-2 text-xs text-orange-100">
-                                            <CheckCircle className="h-3 w-3 text-white" /> English &amp; Urdu AI Bot
-                                        </li>
-                                    </ul>
-                                    <div className="flex flex-wrap gap-2">
-                                        <Button variant="secondary" size="sm" className="w-fit" asChild>
-                                            <a href="https://setconneq.com" target="_blank" rel="noopener noreferrer">
-                                                Visit SETCONNEQ <ExternalLink className="ml-1.5 h-3 w-3" />
-                                            </a>
-                                        </Button>
-                                    </div>
-                                </div>
-                                <div className="bg-orange-800/50 relative min-h-[180px]">
-                                    <img
-                                        src="/screenshots/setconneq-ivr-designer.webp"
-                                        alt="SETCONNEQ visual IVR Designer with English and Urdu call flow routing"
-                                        className="absolute inset-0 w-full h-full object-cover object-top opacity-90"
-                                    />
-                                </div>
-                            </div>
-                        </Card>
-                    </div>
-                </div>
-            </section>
-
-            {/* Projects Preview */}
-            <section className="section-padding bg-secondary/30">
-                <div className="container-width">
-                    <div className="text-center max-w-3xl mx-auto mb-8">
-                        <Badge variant="outline" className="mb-2">Case Studies</Badge>
-                        <h2 className="text-2xl lg:text-3xl font-bold mb-3">Featured Projects</h2>
-                        <p className="text-base text-muted-foreground">
-                            See how we've helped other businesses achieve their goals.
-                        </p>
-                    </div>
-
-                    <div className="grid md:grid-cols-2 gap-6">
-                        <Link to="/projects/fresh-basket" className="group">
-                            <div className="relative overflow-hidden rounded-xl aspect-video mb-3">
-                                <img
-                                    src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1974&auto=format&fit=crop"
-                                    alt="Fresh Basket"
-                                    className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
-                                />
-                                <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                    <span className="text-white font-medium px-4 py-2 border border-white rounded-full text-sm">View Case Study</span>
-                                </div>
-                            </div>
-                            <h3 className="text-lg font-bold mb-1 group-hover:text-primary transition-colors">Fresh Basket</h3>
-                            <p className="text-sm text-muted-foreground">Custom e-commerce solution with real-time inventory management.</p>
-                        </Link>
-
-                        <Link to="/projects/applynext-crm" className="group">
-                            <div className="relative overflow-hidden rounded-xl aspect-video mb-3">
-                                <img
-                                    src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop"
-                                    alt="ApplyNext CRM"
-                                    className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
-                                />
-                                <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                    <span className="text-white font-medium px-4 py-2 border border-white rounded-full text-sm">View Case Study</span>
-                                </div>
-                            </div>
-                            <h3 className="text-lg font-bold mb-1 group-hover:text-primary transition-colors">ApplyNext CRM</h3>
-                            <p className="text-sm text-muted-foreground">Comprehensive customer success CRM for higher education.</p>
-                        </Link>
-                    </div>
-                </div>
-            </section>
-
-            {/* Integrations Preview */}
-            <section className="section-padding">
-                <div className="container-width">
-                    <div className="bg-primary/5 rounded-2xl p-6 text-center">
-                        <h2 className="text-2xl font-bold mb-3">Seamless Integrations</h2>
-                        <p className="text-base text-muted-foreground max-w-2xl mx-auto mb-4">
-                            We connect your favorite tools to create powerful automated workflows.
-                        </p>
-                        <div className="flex flex-wrap justify-center gap-3 mb-4">
-                            {["n8n", "Zapier", "Make.com", "Slack", "Salesforce"].map((tool) => (
-                                <div key={tool} className="bg-background px-4 py-1.5 rounded-full shadow-sm text-sm font-semibold text-foreground">
-                                    {tool}
-                                </div>
-                            ))}
-                        </div>
-                        <Button variant="outline" size="sm" asChild>
-                            <Link to="/integrations">Explore Integrations</Link>
-                        </Button>
-                    </div>
-                </div>
-            </section>
-
-            {/* Why Teams Choose SE TECH */}
-            <section className="section-padding bg-secondary/30">
-                <div className="container-width">
-                    <h2 className="text-2xl font-bold text-center mb-8">Why Teams Partner With SE TECH</h2>
-                    <div className="grid md:grid-cols-3 gap-6">
-                        {[
-                            {
-                                icon: <Shield className="h-5 w-5 text-primary" />,
-                                title: "Security & Auditability",
-                                desc: "Role-based workflows, session replay auditing, KYC tracking, and flexible cloud or on-premise deployment options for regulated teams."
-                            },
-                            {
-                                icon: <Globe className="h-5 w-5 text-primary" />,
-                                title: "Pakistan & UAE Ready",
-                                desc: "Built with regional realities in mind — English and Urdu AI capabilities, local deployment options, and responsive timezone-aligned support."
-                            },
-                            {
-                                icon: <Zap className="h-5 w-5 text-primary" />,
-                                title: "Product + Engineering Depth",
-                                desc: "We ship our own SaaS products (SetCRM and SETCONNEQ) alongside custom software and automation systems — no hand-offs to third parties."
-                            }
-                        ].map((item) => (
-                            <Card key={item.title} className="bg-background border-none shadow-sm">
-                                <CardContent className="pt-6 space-y-3">
-                                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                                        {item.icon}
-                                    </div>
-                                    <h3 className="font-bold text-base">{item.title}</h3>
-                                    <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
-                                </CardContent>
-                            </Card>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* CTA Section */}
-            <section className="py-12">
-                <div className="container-width">
-                    <div className="bg-primary rounded-2xl p-8 text-center text-primary-foreground relative overflow-hidden">
-                        <div className="absolute inset-0 bg-slate-950/20 opacity-10"></div>
-                        <div className="relative z-10 max-w-2xl mx-auto">
-                            <h2 className="text-2xl lg:text-3xl font-bold mb-4">Ready to Transform Your Business?</h2>
-                            <p className="text-primary-foreground/90 text-base mb-6">
-                                Let's discuss how our technology solutions can help you achieve your goals.
-                            </p>
-                            <Button size="lg" variant="secondary" className="rounded-full px-6 h-10 text-sm" asChild>
-                                <Link to="/contact">Get Started Now</Link>
-                            </Button>
-                        </div>
-                    </div>
-                </div>
-            </section>
+                <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">
+                  Voice · WhatsApp · Web Chat · SetCRM
+                </span>
+              </div>
+              <img
+                src="/screenshots/setconneq-agent-workspace.webp"
+                alt="SETCONNEQ unified agent workspace with live voice softphone, WhatsApp, Web Chat, and embedded SetCRM KYC panel"
+                className="w-full h-auto block object-cover object-top"
+              />
+            </div>
+          </motion.div>
         </div>
-    );
+      </section>
+
+      {/* Two Core Products */}
+      <section className="section-padding bg-slate-50/70 border-y border-slate-200/80">
+        <div className="container-width">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <Badge variant="outline" className="mb-3 border-primary/25 text-primary bg-white">
+              Our Products
+            </Badge>
+            <h2 className="text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+              Two flagship platforms. One connected stack.
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600">
+              Deploy either platform standalone, or run them together for unified customer interactions, CRM records, and compliance audits.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-8">
+            {/* SETCONNEQ Card */}
+            <Card className="overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-lg transition-all flex flex-col">
+              <div className="aspect-video bg-slate-50 border-b border-slate-200 overflow-hidden">
+                <img
+                  src="/screenshots/setconneq-ivr-designer.webp"
+                  alt="SETCONNEQ visual IVR Designer showing English and Urdu call flow routing"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <CardContent className="p-6 sm:p-8 flex flex-col flex-grow">
+                <Badge className="w-fit mb-3 bg-orange-600 hover:bg-orange-700 text-white">
+                  AI Omnichannel Contact Center
+                </Badge>
+                <h3 className="text-2xl font-bold text-slate-900 mb-2">SETCONNEQ</h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                  Unite Voice, SIP trunks, visual IVR, official WhatsApp Business API, Web Chat, Email, and Social — powered by bilingual Voice AI agents and automated QA ratings.
+                </p>
+                <ul className="space-y-2 text-sm text-slate-700 mb-6">
+                  {[
+                    "English & Urdu Voice AI agents with IVR fallback & warm handoff",
+                    "Visual IVR Designer (en-US & ur-PK) + ACD queues & HD recording",
+                    "Multi-agent WhatsApp (WABA), Web Chat, Email, FB & Instagram",
+                    "Supervisor Listen/Whisper/Barge & AI Interaction Ratings",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto flex flex-wrap gap-3">
+                  <Button className="rounded-full px-6" asChild>
+                    <a href="https://setconneq.com" target="_blank" rel="noopener noreferrer">
+                      Visit setconneq.com <ExternalLink className="ml-2 h-4 w-4" />
+                    </a>
+                  </Button>
+                  <Button variant="outline" className="rounded-full px-5" asChild>
+                    <Link to="/products/cxb">Platform Overview</Link>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* SetCRM Card */}
+            <Card className="overflow-hidden border border-slate-200 bg-white shadow-sm hover:shadow-lg transition-all flex flex-col">
+              <div className="aspect-video bg-slate-50 border-b border-slate-200 overflow-hidden">
+                <img
+                  src="/crm/dashboard.webp"
+                  alt="SetCRM operations dashboard with KPI summary cards, sales funnel, and agent charts"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <CardContent className="p-6 sm:p-8 flex flex-col flex-grow">
+                <Badge className="w-fit mb-3 bg-slate-900 hover:bg-slate-800 text-white">
+                  Banking &amp; Compliance CRM
+                </Badge>
+                <h3 className="text-2xl font-bold text-slate-900 mb-2">SetCRM</h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                  Purpose-built CRM for banks, fintechs, AMCs, and regulated teams — featuring Customer 360° dossiers, KYC governance, cards &amp; accounts, TAT escalations, and SetAI.
+                </p>
+                <ul className="space-y-2 text-sm text-slate-700 mb-6">
+                  {[
+                    "SetAI assistant for natural-language querying of live CRM & SLA data",
+                    "Time-boxed KYC verification & Customer 360° profiles",
+                    "Bank accounts, card controls & 4-level complaint TAT escalations",
+                    "No-code workflow builder & privacy-masked session replay audits",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto flex flex-wrap gap-3">
+                  <Button className="rounded-full px-6" asChild>
+                    <Link to="/products/set-crm">
+                      Explore SetCRM <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                  <Button variant="outline" className="rounded-full px-5" asChild>
+                    <Link to="/contact">Request Sandbox</Link>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* How Both Products Work Together */}
+      <section className="section-padding">
+        <div className="container-width">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <Badge variant="outline" className="mb-3 border-primary/25 text-primary bg-primary/5">
+              End-to-End Flow
+            </Badge>
+            <h2 className="text-2xl lg:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">
+              From first call or WhatsApp to audited resolution
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600">
+              No swivel-chairing between separate telephony, chat, ticketing, and CRM apps.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                step: "01",
+                icon: PhoneCall,
+                title: "Voice AI & IVR Engage",
+                desc: "Customer reaches out via Voice/SIP, WhatsApp, or Web Chat. Voice AI or IVR handles routine requests in English or Urdu.",
+              },
+              {
+                step: "02",
+                icon: MessageSquare,
+                title: "Context-Rich Handoff",
+                desc: "Complex cases route to the right queue with full transcript, live call controls, and embedded SetCRM Customer 360°.",
+              },
+              {
+                step: "03",
+                icon: GitBranch,
+                title: "SLA & Workflow Action",
+                desc: "Agents log complaints, freeze/manage cards, or trigger no-code escalation workflows with 4-level TAT timers.",
+              },
+              {
+                step: "04",
+                icon: Bot,
+                title: "SetAI & Audit Insights",
+                desc: "AI Interaction Ratings score every conversation while leaders query live CRM & SLA data via SetAI with full audit replay.",
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.step}
+                  className="relative rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span className="text-xs font-bold text-slate-400">{item.step}</span>
+                  </div>
+                  <h3 className="font-bold text-base text-slate-900 mb-2">{item.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Enterprise Readiness */}
+      <section className="section-padding bg-slate-50/70 border-y border-slate-200/80">
+        <div className="container-width">
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                icon: ShieldCheck,
+                title: "Security & Audit Governance",
+                desc: "Time-boxed KYC viewing sessions, role-based access control, HD call recordings, and privacy-masked session replay built for regulated reviews.",
+              },
+              {
+                icon: Landmark,
+                title: "Cloud, VPC or On-Premise",
+                desc: "Deploy rapidly in the cloud or inside your own private VPC / Pakistan Tier-III / on-premise environment for strict data-residency requirements.",
+              },
+              {
+                icon: Globe,
+                title: "Built for Pakistan & MENA",
+                desc: "Native English and Urdu (en-US / ur-PK) Voice AI and IVR prompts, WhatsApp Business API focus, and local enterprise deployment support.",
+              },
+            ].map((card) => {
+              const Icon = card.icon;
+              return (
+                <Card key={card.title} className="bg-white border border-slate-200 shadow-sm">
+                  <CardContent className="pt-6 space-y-3">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="font-bold text-base text-slate-900">{card.title}</h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">{card.desc}</p>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Integrations Strip */}
+      <section className="section-padding">
+        <div className="container-width">
+          <div className="rounded-3xl bg-orange-50/70 border border-orange-200/70 p-8 text-center">
+            <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white text-primary border border-orange-200/70 mb-4">
+              <Workflow className="h-5 w-5" />
+            </div>
+            <h2 className="text-2xl font-bold text-slate-900 mb-3">
+              Connects to your existing banking, ERP &amp; messaging stack
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto mb-5">
+              Connect SETCONNEQ and SetCRM with automation platforms, SIP carriers, core banking APIs, and webhooks.
+            </p>
+            <div className="flex flex-wrap justify-center gap-2.5 mb-6">
+              {["WhatsApp Cloud API", "SIP Trunks", "n8n", "Zapier", "Make.com", "REST / GraphQL APIs", "Webhooks"].map(
+                (tool) => (
+                  <span
+                    key={tool}
+                    className="bg-white border border-slate-200 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-800 shadow-sm"
+                  >
+                    {tool}
+                  </span>
+                ),
+              )}
+            </div>
+            <Button variant="outline" size="sm" className="rounded-full bg-white" asChild>
+              <Link to="/integrations">
+                View Product Integrations <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Banner */}
+      <section className="pb-16 lg:pb-24">
+        <div className="container-width">
+          <div className="relative rounded-3xl bg-slate-900 px-8 py-12 lg:px-14 lg:py-16 text-center overflow-hidden">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(234,88,12,0.28),_transparent_50%)]" />
+            <div className="relative z-10 max-w-2xl mx-auto space-y-5">
+              <h2 className="text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+                See SETCONNEQ &amp; SetCRM in action
+              </h2>
+              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                Schedule a live walkthrough covering Voice AI agents, WhatsApp automation, KYC
+                workflows, 4-level TAT escalations, and SetAI querying.
+              </p>
+              <div className="flex flex-wrap justify-center gap-3 pt-2">
+                <Button size="lg" className="rounded-full px-8 h-11 bg-primary hover:bg-orange-600 text-white" asChild>
+                  <Link to="/contact">
+                    Book a Demo <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="rounded-full px-7 h-11 bg-transparent border-slate-700 text-slate-100 hover:bg-slate-800 hover:text-white"
+                  asChild
+                >
+                  <a href="https://setconneq.com" target="_blank" rel="noopener noreferrer">
+                    Visit setconneq.com <ExternalLink className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 }

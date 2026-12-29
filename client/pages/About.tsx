@@ -1,147 +1,172 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { CheckCircle, Globe, Heart, Lightbulb, Shield, Target, Users } from "lucide-react";
+import { ArrowRight, Bot, ExternalLink, Globe, ShieldCheck, Sparkles, Target } from "lucide-react";
 import { Link } from "react-router-dom";
 import { SEO } from "@/components/SEO";
 
 export default function About() {
-    return (
-        <div className="overflow-hidden">
-            <SEO
-                title="About SE TECH - Empowering Businesses Through Innovation"
-                description="Learn about SE TECH, a global technology partner with presence in Pakistan and Dubai. Our mission is to deliver high-quality, scalable software solutions that drive business growth. International standards, expert team, 24/7 support."
-                keywords="about SE TECH, software company Pakistan, software company Dubai, technology solutions, global IT services, software development team, mission vision values, international quality standards"
-            />
-            {/* Hero */}
-            <section className="bg-secondary/30 py-12 lg:py-20">
-                <div className="container-width text-center max-w-4xl mx-auto">
-                    <Badge variant="outline" className="mb-3">About SE TECH</Badge>
-                    <h1 className="text-3xl lg:text-5xl font-bold mb-4">Empowering Businesses Through Innovation</h1>
-                    <p className="text-lg text-muted-foreground leading-relaxed">
-                        We are a global technology partner dedicated to bridging the gap between complex business challenges and elegant digital solutions. With a presence in Pakistan and Dubai, we serve clients worldwide.
-                    </p>
-                </div>
-            </section>
+  return (
+    <div className="overflow-x-hidden">
+      <SEO
+        title="About SE TECH - SaaS Product Company for Omnichannel & CRM"
+        description="SE TECH (Pvt) Ltd is a product-focused software company building SETCONNEQ (AI omnichannel contact center) and SetCRM (banking & compliance CRM with SetAI) for Pakistan and MENA."
+        keywords="about SE TECH, SETCONNEQ company, SetCRM company, SaaS product company Pakistan, AI contact center UAE"
+      />
 
-            {/* Mission, Vision, Values */}
-            <section className="section-padding">
-                <div className="container-width">
-                    <div className="grid md:grid-cols-3 gap-6">
-                        <Card className="bg-primary/5 border-none">
-                            <CardContent className="pt-6 text-center">
-                                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4 text-primary">
-                                    <Target className="h-6 w-6" />
-                                </div>
-                                <h3 className="text-lg font-bold mb-2">Our Mission</h3>
-                                <p className="text-sm text-muted-foreground">
-                                    To deliver high-quality, scalable, and innovative software solutions that drive business growth and efficiency.
-                                </p>
-                            </CardContent>
-                        </Card>
-                        <Card className="bg-primary/5 border-none">
-                            <CardContent className="pt-6 text-center">
-                                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4 text-primary">
-                                    <Lightbulb className="h-6 w-6" />
-                                </div>
-                                <h3 className="text-lg font-bold mb-2">Our Vision</h3>
-                                <p className="text-sm text-muted-foreground">
-                                    To be a globally recognized leader in technology services, known for excellence, integrity, and customer success.
-                                </p>
-                            </CardContent>
-                        </Card>
-                        <Card className="bg-primary/5 border-none">
-                            <CardContent className="pt-6 text-center">
-                                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4 text-primary">
-                                    <Heart className="h-6 w-6" />
-                                </div>
-                                <h3 className="text-lg font-bold mb-2">Our Values</h3>
-                                <p className="text-sm text-muted-foreground">
-                                    Innovation, Integrity, Collaboration, and Customer-Centricity are at the core of everything we do.
-                                </p>
-                            </CardContent>
-                        </Card>
-                    </div>
-                </div>
-            </section>
-
-            {/* Why Choose Us */}
-            <section className="section-padding bg-secondary/30">
-                <div className="container-width">
-                    <div className="grid lg:grid-cols-2 gap-12 items-center">
-                        <div>
-                            <Badge variant="outline" className="mb-3">Why Choose Us</Badge>
-                            <h2 className="text-2xl lg:text-3xl font-bold mb-4">What Makes SE TECH Unique?</h2>
-                            <p className="text-base text-muted-foreground mb-6">
-                                We don't just write code; we build partnerships. Our approach is rooted in understanding your business deeply and delivering solutions that matter.
-                            </p>
-
-                            <div className="space-y-4">
-                                {[
-                                    {
-                                        icon: <Globe className="h-5 w-5 text-primary" />,
-                                        title: "Global Standards",
-                                        desc: "International quality standards with local expertise."
-                                    },
-                                    {
-                                        icon: <Users className="h-5 w-5 text-primary" />,
-                                        title: "Expert Team",
-                                        desc: "Vetted developers and domain experts."
-                                    },
-                                    {
-                                        icon: <Shield className="h-5 w-5 text-primary" />,
-                                        title: "Reliable Support",
-                                        desc: "24/7 support and maintenance for your peace of mind."
-                                    }
-                                ].map((item, i) => (
-                                    <div key={i} className="flex gap-3">
-                                        <div className="mt-1">{item.icon}</div>
-                                        <div>
-                                            <h4 className="font-bold text-base">{item.title}</h4>
-                                            <p className="text-sm text-muted-foreground">{item.desc}</p>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                        <div className="relative">
-                            <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent rounded-2xl transform rotate-3"></div>
-                            <img
-                                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop"
-                                alt="Team Collaboration"
-                                className="relative rounded-2xl shadow-lg"
-                            />
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Industries Served */}
-            <section className="section-padding">
-                <div className="container-width text-center">
-                    <h2 className="text-2xl lg:text-3xl font-bold mb-8">Industries We Serve</h2>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        {["Fintech", "Healthcare", "E-Commerce", "Education", "Real Estate", "Logistics", "Manufacturing", "SaaS"].map((industry) => (
-                            <div key={industry} className="p-4 border rounded-lg hover:border-primary hover:text-primary transition-colors cursor-default">
-                                <span className="font-semibold text-base">{industry}</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* CTA */}
-            <section className="py-16 bg-primary text-primary-foreground">
-                <div className="container-width text-center">
-                    <h2 className="text-2xl font-bold mb-4">Join Our Journey</h2>
-                    <p className="text-lg opacity-90 mb-6 max-w-2xl mx-auto">
-                        Whether you need a custom solution or a dedicated team, we are here to help you succeed.
-                    </p>
-                    <Button size="lg" variant="secondary" className="rounded-full px-6" asChild>
-                        <Link to="/contact">Work With Us</Link>
-                    </Button>
-                </div>
-            </section>
+      {/* Hero */}
+      <section className="bg-secondary/30 py-14 lg:py-20">
+        <div className="container-width text-center max-w-4xl mx-auto">
+          <Badge variant="outline" className="mb-3 border-primary/30 text-primary bg-white">
+            About SE TECH
+          </Badge>
+          <h1 className="text-3xl lg:text-5xl font-extrabold mb-4 tracking-tight">
+            Building the AI Customer-Operations Suite for Pakistan &amp; MENA
+          </h1>
+          <p className="text-base lg:text-lg text-muted-foreground leading-relaxed">
+            SE TECH (Pvt) Ltd is a product company focused on two tightly integrated platforms:
+            <strong className="font-semibold text-foreground"> SETCONNEQ</strong> (AI omnichannel contact center) and
+            <strong className="font-semibold text-foreground"> SetCRM</strong> (enterprise banking &amp; compliance CRM with SetAI).
+          </p>
         </div>
-    );
+      </section>
+
+      {/* Focus Pillars */}
+      <section className="section-padding">
+        <div className="container-width">
+          <div className="grid md:grid-cols-3 gap-6">
+            <Card className="bg-primary/5 border-none">
+              <CardContent className="pt-6 text-center space-y-2">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-3 text-primary">
+                  <Target className="h-6 w-6" />
+                </div>
+                <h2 className="text-lg font-bold">Product-First Focus</h2>
+                <p className="text-sm text-muted-foreground">
+                  Every engineering release strengthens our core platforms — SETCONNEQ and SetCRM — rather than one-off client projects.
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="bg-primary/5 border-none">
+              <CardContent className="pt-6 text-center space-y-2">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-3 text-primary">
+                  <Sparkles className="h-6 w-6" />
+                </div>
+                <h2 className="text-lg font-bold">Practical AI</h2>
+                <p className="text-sm text-muted-foreground">
+                  Voice AI agents with IVR guardrails, automated QA ratings, and SetAI natural-language data querying built directly into live workflows.
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="bg-primary/5 border-none">
+              <CardContent className="pt-6 text-center space-y-2">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-3 text-primary">
+                  <ShieldCheck className="h-6 w-6" />
+                </div>
+                <h2 className="text-lg font-bold">Built for Regulation</h2>
+                <p className="text-sm text-muted-foreground">
+                  Time-boxed KYC sessions, 4-level TAT escalations, privacy-masked session replay, and cloud or on-premise deployment options.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Two Products Story */}
+      <section className="section-padding bg-secondary/30">
+        <div className="container-width">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div className="space-y-4">
+              <Badge variant="outline" className="bg-white">Why We Built It</Badge>
+              <h2 className="text-2xl lg:text-3xl font-bold tracking-tight">
+                Contact centers and CRMs shouldn&apos;t live in separate silos
+              </h2>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                Support and operations teams in Pakistan and the UAE were forced to stitch together global contact-center tools with no Urdu AI, disconnected WhatsApp phones, and rigid legacy CRMs that couldn&apos;t match local KYC and SLA rules.
+              </p>
+              <div className="space-y-3 pt-2">
+                <div className="flex gap-3">
+                  <Bot className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="font-bold text-sm sm:text-base">SETCONNEQ (Omnichannel + Voice AI)</h3>
+                    <p className="text-sm text-muted-foreground">
+                      Voice/SIP, Visual IVR (en-US / ur-PK), WhatsApp Business API, Web Chat, Email, Social &amp; AI Interaction Ratings.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <Globe className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="font-bold text-sm sm:text-base">SetCRM (Enterprise CRM + SetAI)</h3>
+                    <p className="text-sm text-muted-foreground">
+                      Customer 360°, KYC, Accounts &amp; Cards, 4-level TAT complaints, no-code workflows, audit replay &amp; SetAI natural-language querying.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-3 pt-3">
+                <Button className="rounded-full px-6" asChild>
+                  <Link to="/products">
+                    Explore Products <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button variant="outline" className="rounded-full px-6 bg-white" asChild>
+                  <a href="https://setconneq.com" target="_blank" rel="noopener noreferrer">
+                    setconneq.com <ExternalLink className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+              </div>
+            </div>
+
+            <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-lg">
+              <img
+                src="/screenshots/setconneq-agent-workspace.webp"
+                alt="SETCONNEQ agent workspace with embedded SetCRM KYC panel"
+                className="w-full h-auto block object-cover object-top"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Industries */}
+      <section className="section-padding">
+        <div className="container-width text-center">
+          <h2 className="text-2xl lg:text-3xl font-bold mb-8">Built for high-trust customer operations</h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {[
+              "Banks & Digital Banking",
+              "Asset Management (AMCs)",
+              "Fintech & Payments",
+              "Insurance",
+              "Real Estate & PropTech",
+              "Healthcare & Clinics",
+              "E-Commerce & Retail",
+              "Education & Admissions",
+            ].map((industry) => (
+              <div
+                key={industry}
+                className="p-4 border rounded-xl bg-white hover:border-primary/50 hover:text-primary transition-colors cursor-default"
+              >
+                <span className="font-semibold text-sm">{industry}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-16 bg-slate-900 text-white">
+        <div className="container-width text-center">
+          <h2 className="text-2xl lg:text-3xl font-bold mb-4">Talk to the product team</h2>
+          <p className="text-slate-300 mb-6 max-w-2xl mx-auto">
+            See how SETCONNEQ and SetCRM fit your channels, compliance workflows, and deployment model.
+          </p>
+          <Button size="lg" className="rounded-full px-7 bg-primary hover:bg-orange-600 text-white" asChild>
+            <Link to="/contact">Book a Demo</Link>
+          </Button>
+        </div>
+      </section>
+    </div>
+  );
 }

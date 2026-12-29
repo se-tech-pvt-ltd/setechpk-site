@@ -12,7 +12,7 @@ export default function TermsOfService() {
     },
     {
       title: "2. Use of Website & Services",
-      body: "This website provides information about SE TECH's software development services, SetCRM, SETCONNEQ, integrations, and case studies. You agree to use the website only for lawful purposes and not to disrupt, scrape abusively, or attempt unauthorized access to our systems.",
+      body: "This website provides information about SE TECH's SaaS products (SETCONNEQ and SetCRM) and supported integrations. You agree to use the website only for lawful purposes and not to disrupt, scrape abusively, or attempt unauthorized access to our systems.",
     },
     {
       title: "3. Intellectual Property",
@@ -20,7 +20,7 @@ export default function TermsOfService() {
     },
     {
       title: "4. Software Agreements & Pricing",
-      body: "Specific commercial terms, service-level agreements (SLAs), data residency, and pricing for custom development, SetCRM, or SETCONNEQ deployments are governed by separate written agreements executed with SE TECH (Pvt) Ltd.",
+      body: "Specific commercial terms, service-level agreements (SLAs), data residency, and pricing for SetCRM or SETCONNEQ deployments are governed by separate written agreements executed with SE TECH (Pvt) Ltd.",
     },
     {
       title: "5. Limitation of Liability",

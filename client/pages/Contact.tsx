@@ -22,7 +22,6 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Silently ignore bots filling the hidden honeypot field
     if (website.trim() !== "") {
       toast.success("Message sent successfully!", {
         description: "We'll get back to you as soon as possible.",
@@ -81,18 +80,18 @@ export default function Contact() {
   };
 
   return (
-    <div className="overflow-hidden">
+    <div className="overflow-x-hidden">
       <SEO
-        title="Contact Us - Get in Touch with SE TECH"
-        description="Contact SE TECH for custom software development, SetCRM, SETCONNEQ omnichannel contact center, and technology consulting. Email info@setech.pk or call +92 333 2413454."
-        keywords="contact SE TECH, software development inquiry, SetCRM demo, SETCONNEQ consultation, Pakistan software company, UAE software company"
+        title="Book a Demo - Contact SE TECH"
+        description="Request a live demo or sandbox access for SETCONNEQ (AI omnichannel contact center & Voice AI) or SetCRM (banking & compliance CRM with SetAI). Email info@setech.pk or call +92 333 2413454."
+        keywords="SETCONNEQ demo, SetCRM demo, SetAI demo, contact SE TECH, omnichannel contact center demo, banking CRM sandbox"
       />
       {/* Hero */}
       <section className="bg-secondary/30 py-12 lg:py-20">
         <div className="container-width text-center max-w-4xl mx-auto">
-          <h1 className="text-3xl lg:text-5xl font-bold mb-4">Get in Touch</h1>
+          <h1 className="text-3xl lg:text-5xl font-extrabold mb-4 tracking-tight">Book a Product Demo</h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Have a project in mind or want to learn more about SetCRM or SETCONNEQ? We&apos;d love to hear from you.
+            Request a live walkthrough of SETCONNEQ (Voice AI &amp; Omnichannel) or sandbox access for SetCRM &amp; SetAI.
           </p>
         </div>
       </section>
@@ -103,9 +102,9 @@ export default function Contact() {
             {/* Contact Info */}
             <div className="space-y-6">
               <div>
-                <h2 className="text-2xl font-bold mb-4">Contact Information</h2>
+                <h2 className="text-2xl font-bold mb-4">Talk to Our Product Team</h2>
                 <p className="text-muted-foreground mb-6">
-                  Fill out the form or reach us directly via email or phone. Our team is ready to assist you.
+                  Tell us about your call/chat channels, KYC or complaint workflows, or cloud vs. on-premise requirements.
                 </p>
               </div>
 
@@ -143,9 +142,8 @@ export default function Contact() {
 
             {/* Contact Form */}
             <div className="bg-background rounded-2xl shadow-xl border p-6 lg:p-8">
-              <h2 className="text-xl font-bold mb-4">Send us a Message</h2>
+              <h2 className="text-xl font-bold mb-4">Request Demo or Sandbox Access</h2>
               <form onSubmit={handleSubmit} className="space-y-4">
-                {/* Honeypot field hidden from human users */}
                 <div className="hidden" aria-hidden="true">
                   <Label htmlFor="website">Website</Label>
                   <Input
@@ -171,7 +169,7 @@ export default function Contact() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <Label htmlFor="email">Email Address</Label>
+                    <Label htmlFor="email">Work Email</Label>
                     <Input
                       id="email"
                       type="email"
@@ -185,10 +183,10 @@ export default function Contact() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="subject">Subject</Label>
+                  <Label htmlFor="subject">Product Interest</Label>
                   <Input
                     id="subject"
-                    placeholder="Project Inquiry"
+                    placeholder="SETCONNEQ, SetCRM, or Both"
                     maxLength={160}
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
@@ -200,7 +198,7 @@ export default function Contact() {
                   <Label htmlFor="message">Message</Label>
                   <Textarea
                     id="message"
-                    placeholder="Tell us about your project..."
+                    placeholder="Share your team size, channels (Voice/WhatsApp/Web Chat), or CRM requirements..."
                     className="min-h-[120px]"
                     maxLength={4000}
                     value={message}
@@ -214,7 +212,7 @@ export default function Contact() {
                     "Sending..."
                   ) : (
                     <>
-                      Send Message <Send className="ml-2 h-4 w-4" />
+                      Request Demo <Send className="ml-2 h-4 w-4" />
                     </>
                   )}
                 </Button>

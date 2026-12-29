@@ -18,7 +18,7 @@ export function StructuredData() {
             height: 512,
           },
           description:
-            "Technology solutions provider specializing in custom software development, SetCRM, SETCONNEQ AI omnichannel contact center, cloud integrations, and dedicated engineering teams.",
+            "SaaS product company building SETCONNEQ (AI omnichannel contact center with Voice AI agents, IVR, WhatsApp & chat) and SetCRM (enterprise banking & compliance CRM with SetAI).",
           email: "info@setech.pk",
           telephone: "+92-333-2413454",
           address: {
@@ -46,66 +46,6 @@ export function StructuredData() {
           publisher: { "@id": "https://setech.pk/#organization" },
         },
         {
-          "@type": "Service",
-          serviceType: "Software Development",
-          provider: { "@id": "https://setech.pk/#organization" },
-          areaServed: [
-            { "@type": "Country", name: "Pakistan" },
-            { "@type": "Country", name: "United Arab Emirates" },
-          ],
-          hasOfferCatalog: {
-            "@type": "OfferCatalog",
-            name: "Technology Services",
-            itemListElement: [
-              {
-                "@type": "Offer",
-                itemOffered: {
-                  "@type": "Service",
-                  name: "Custom Software Development",
-                  description:
-                    "Tailored software solutions built to meet unique business requirements.",
-                },
-              },
-              {
-                "@type": "Offer",
-                itemOffered: {
-                  "@type": "Service",
-                  name: "Cloud & API Integrations",
-                  description:
-                    "Workflow automation and system integrations using REST/GraphQL APIs, n8n, Zapier, and Make.com.",
-                },
-              },
-              {
-                "@type": "Offer",
-                itemOffered: {
-                  "@type": "Service",
-                  name: "Dedicated Engineering Teams",
-                  description:
-                    "Vetted developers, designers, and technical experts working as an extension of your team.",
-                },
-              },
-            ],
-          },
-        },
-        {
-          "@type": "SoftwareApplication",
-          name: "SetCRM",
-          applicationCategory: "BusinessApplication",
-          operatingSystem: "Web Browser",
-          url: "https://setech.pk/products/set-crm",
-          description:
-            "Enterprise CRM platform for banking, fintech, and compliance-driven operations with KYC workflows, customer accounts, cards management, ticketing, automation, and session audit replay.",
-          publisher: { "@id": "https://setech.pk/#organization" },
-          featureList: [
-            "KYC Onboarding & Compliance Hub",
-            "Customer 360° Profiles",
-            "Accounts & Cards Lifecycle Workspace",
-            "Complaint & SLA Ticketing",
-            "No-Code Visual Workflow Creator",
-            "Session Replay Audits",
-          ],
-        },
-        {
           "@type": "SoftwareApplication",
           name: "SETCONNEQ",
           alternateName: "CXB Platform",
@@ -114,8 +54,36 @@ export function StructuredData() {
           operatingSystem: "Web Browser, Cloud, On-Premise",
           url: "https://setconneq.com",
           description:
-            "AI-powered omnichannel contact center uniting Voice/SIP trunks, visual IVR Designer, WhatsApp Business API, Web Chat, Email, Facebook, and Instagram with English and Urdu AI.",
+            "AI-powered omnichannel contact center uniting Voice AI agents, SIP trunks, visual IVR Designer (en-US/ur-PK), official WhatsApp Business API, Web Chat, Email, Facebook, Instagram, and AI Interaction Ratings.",
           publisher: { "@id": "https://setech.pk/#organization" },
+          featureList: [
+            "Bilingual English & Urdu Voice AI Agents",
+            "Visual IVR Designer (en-US & ur-PK)",
+            "Official Multi-Agent WhatsApp Business API (WABA)",
+            "SIP Trunks, ACD Queues & HD Call Recording",
+            "Supervisor Listen, Whisper & Barge",
+            "AI Interaction Ratings & Quality Assurance",
+          ],
+        },
+        {
+          "@type": "SoftwareApplication",
+          name: "SetCRM",
+          applicationCategory: "BusinessApplication",
+          applicationSubCategory: "Banking & Enterprise CRM",
+          operatingSystem: "Web Browser, Cloud, On-Premise",
+          url: "https://setech.pk/products/set-crm",
+          description:
+            "Enterprise CRM for banking, fintech, AMC, and compliance-driven operations featuring SetAI natural-language data querying, Customer 360° profiles, KYC verification, accounts and cards management, 4-level TAT complaint escalations, visual workflows, and privacy-masked session replay audits.",
+          publisher: { "@id": "https://setech.pk/#organization" },
+          featureList: [
+            "SetAI Natural-Language Data Querying",
+            "Time-Boxed KYC Onboarding & Compliance Hub",
+            "Customer 360° Profiles",
+            "Bank Accounts & Cards Lifecycle Workspace",
+            "Complaint Intake & 4-Level TAT Escalations",
+            "No-Code Visual Workflow Creator",
+            "Privacy-Masked Session Replay Audits",
+          ],
         },
       ],
     };
