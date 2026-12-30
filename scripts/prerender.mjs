@@ -592,6 +592,11 @@ function buildHeadTags(route) {
     `<meta name="twitter:description" content="${escapeAttr(route.description)}" />`,
     `<meta name="twitter:image" content="${OG_IMAGE}" />`,
     `<meta name="twitter:image:alt" content="${escapeAttr(route.title)}" />`,
+    ...(route.path === "/"
+      ? [
+          `<link rel="preload" as="image" type="image/webp" href="/screenshots/setconneq-agent-workspace-1024w.webp" imagesrcset="/screenshots/setconneq-agent-workspace-640w.webp 640w, /screenshots/setconneq-agent-workspace-1024w.webp 1024w, /screenshots/setconneq-agent-workspace.webp 1600w" imagesizes="(max-width: 640px) 100vw, (max-width: 1024px) 92vw, 1024px" fetchpriority="high" />`,
+        ]
+      : []),
     `<script type="application/ld+json">${safeJsonLd}</script>`,
   );
 

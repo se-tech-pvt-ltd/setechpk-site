@@ -137,6 +137,9 @@ export default function Home() {
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 92vw, 1024px"
                 width={1600}
                 height={1000}
+                loading="eager"
+                decoding="sync"
+                {...({ fetchpriority: "high" } as Record<string, string>)}
                 alt="SETCONNEQ unified agent workspace with live voice softphone, WhatsApp, Web Chat, and embedded SetCRM KYC panel"
                 className="w-full h-auto block"
               />
