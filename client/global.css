@@ -13,9 +13,9 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    /* Brand Orange Primary */
-    --primary: 28 90% 54%;
-    --primary-foreground: 210 40% 98%;
+    /* Brand Orange Primary (WCAG AA >= 4.8:1 on white, slate-50, and primary/5) */
+    --primary: 22 92% 38%;
+    --primary-foreground: 0 0% 100%;
 
     /* Slate Grey Secondary */
     --secondary: 210 40% 96.1%;
@@ -25,7 +25,7 @@
     --muted-foreground: 215.4 16.3% 46.9%;
 
     --accent: 28 90% 96%;
-    --accent-foreground: 28 90% 54%;
+    --accent-foreground: 22 92% 38%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;

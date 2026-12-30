@@ -179,7 +179,7 @@ export default function Home() {
                 />
               </div>
               <CardContent className="p-6 sm:p-8 flex flex-col flex-grow">
-                <Badge className="w-fit mb-3 bg-orange-600 hover:bg-orange-700 text-white">
+                <Badge className="w-fit mb-3 bg-primary hover:bg-primary/90 text-white">
                   AI Omnichannel Contact Center
                 </Badge>
                 <h3 className="text-2xl font-bold text-slate-900 mb-2">SETCONNEQ</h3>
@@ -315,7 +315,7 @@ export default function Home() {
                     <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <span className="text-xs font-bold text-slate-400">{item.step}</span>
+                    <span className="text-xs font-bold text-slate-600">{item.step}</span>
                   </div>
                   <h3 className="font-bold text-base text-slate-900 mb-2">{item.title}</h3>
                   <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
@@ -424,7 +424,7 @@ export default function Home() {
                 workflows, 4-level TAT escalations, and SetAI querying.
               </p>
               <div className="flex flex-wrap justify-center gap-3 pt-2">
-                <Button size="lg" className="rounded-full px-8 h-11 bg-primary hover:bg-orange-600 text-white" asChild>
+                <Button size="lg" className="rounded-full px-8 h-11 bg-primary hover:bg-primary/90 text-white" asChild>
                   <Link to="/contact">
                     Book a Demo <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
