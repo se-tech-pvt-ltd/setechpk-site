@@ -48,10 +48,12 @@ export function Navbar({ darkHero = false }: NavbarProps) {
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center space-x-2" aria-label="SE TECH Home">
             <img
-              src="/logo.webp"
+              src="/logo-128w.webp"
+              srcSet="/logo-128w.webp 1x, /logo.webp 2x"
               alt="SE TECH Logo"
               width={128}
               height={40}
+              decoding="async"
               className={`h-10 w-auto transition-all ${useLightText ? "brightness-0 invert" : ""}`}
             />
           </Link>
