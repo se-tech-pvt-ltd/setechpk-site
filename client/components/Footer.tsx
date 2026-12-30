@@ -49,7 +49,7 @@ export function Footer() {
 
           {/* Products */}
           <div>
-            <h4 className="font-bold text-white mb-4">Products</h4>
+            <h3 className="font-bold text-white mb-4">Products</h3>
             <ul className="space-y-2 text-sm text-slate-400">
               <li>
                 <a
@@ -71,7 +71,7 @@ export function Footer() {
 
           {/* Company */}
           <div>
-            <h4 className="font-bold text-white mb-4">Company</h4>
+            <h3 className="font-bold text-white mb-4">Company</h3>
             <ul className="space-y-2 text-sm text-slate-400">
               <li><Link to="/about" className="hover:text-primary transition-colors">About SE TECH</Link></li>
               <li><Link to="/contact" className="hover:text-primary transition-colors">Book a Demo</Link></li>
@@ -82,7 +82,7 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-bold text-white mb-4">Contact</h4>
+            <h3 className="font-bold text-white mb-4">Contact</h3>
             <ul className="space-y-3 text-sm text-slate-400">
               <li className="flex items-start gap-3">
                 <Mail className="h-4 w-4 text-primary shrink-0 mt-0.5" />
