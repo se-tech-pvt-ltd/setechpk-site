@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, ChevronRight, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { motion, AnimatePresence } from "framer-motion";
 
 interface NavbarProps {
   darkHero?: boolean;
@@ -115,43 +114,36 @@ export function Navbar({ darkHero = false }: NavbarProps) {
       </div>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-background border-b overflow-hidden"
-          >
-            <div className="container-width py-6 flex flex-col space-y-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.href}
-                  className={`text-lg font-medium transition-colors ${
-                    location.pathname === link.href
-                      ? "text-primary"
-                      : "text-foreground hover:text-primary"
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              ))}
-              <a
-                href="https://setconneq.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-lg font-medium text-primary hover:text-orange-700 transition-colors"
+      {isOpen && (
+        <div className="lg:hidden bg-background border-b overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
+          <div className="container-width py-6 flex flex-col space-y-4">
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                to={link.href}
+                className={`text-lg font-medium transition-colors ${
+                  location.pathname === link.href
+                    ? "text-primary"
+                    : "text-foreground hover:text-primary"
+                }`}
               >
-                SETCONNEQ Omnichannel <ExternalLink className="h-4 w-4" />
-              </a>
-              <Button className="w-full rounded-full mt-4" asChild>
-                <Link to="/contact">Book a Demo</Link>
-              </Button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                {link.name}
+              </Link>
+            ))}
+            <a
+              href="https://setconneq.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-lg font-medium text-primary hover:text-orange-700 transition-colors"
+            >
+              SETCONNEQ Omnichannel <ExternalLink className="h-4 w-4" />
+            </a>
+            <Button className="w-full rounded-full mt-4" asChild>
+              <Link to="/contact">Book a Demo</Link>
+            </Button>
+          </div>
+        </div>
+      )}
     </nav>
   );
 }

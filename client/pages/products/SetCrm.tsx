@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity,
   ArrowRight,
@@ -456,12 +455,7 @@ export default function SetCrm() {
           </div>
 
           {/* Hero Product Preview */}
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="mt-10 lg:mt-14 max-w-5xl mx-auto"
-          >
+          <div className="mt-10 lg:mt-14 max-w-5xl mx-auto">
             <BrowserFrame
               src="/crm/dashboard.webp"
               srcSet="/crm/dashboard-640w.webp 640w, /crm/dashboard-1024w.webp 1024w, /crm/dashboard.webp 1600w"
@@ -481,7 +475,7 @@ export default function SetCrm() {
                 })
               }
             />
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -546,15 +540,10 @@ export default function SetCrm() {
           </div>
 
           {/* Active Module Panel */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeModule.id}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25 }}
-              className="rounded-3xl border border-slate-200 bg-slate-50/60 p-6 sm:p-8 lg:p-10"
-            >
+          <div
+            key={activeModule.id}
+            className="rounded-3xl border border-slate-200 bg-slate-50/60 p-6 sm:p-8 lg:p-10 animate-in fade-in slide-in-from-bottom-2 duration-200"
+          >
               <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
                 {/* Text Column */}
                 <div className="lg:col-span-5 space-y-5">
@@ -640,8 +629,7 @@ export default function SetCrm() {
                   )}
                 </div>
               </div>
-            </motion.div>
-          </AnimatePresence>
+          </div>
         </div>
       </section>
 
@@ -834,21 +822,13 @@ export default function SetCrm() {
                       }`}
                     />
                   </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-6 pb-5 pt-0 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
-                          <div className="pt-4">{faq.answer}</div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {isOpen && (
+                    <div className="overflow-hidden animate-in fade-in slide-in-from-top-1 duration-150">
+                      <div className="px-6 pb-5 pt-0 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
+                        <div className="pt-4">{faq.answer}</div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               );
             })}
@@ -890,52 +870,43 @@ export default function SetCrm() {
       </section>
 
       {/* Lightbox Modal for full-size screenshot inspection */}
-      <AnimatePresence>
-        {lightbox && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setLightbox(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={lightbox.alt}
-            className="fixed inset-0 z-[100] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+      {lightbox && (
+        <div
+          onClick={() => setLightbox(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightbox.alt}
+          className="fixed inset-0 z-[100] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8 animate-in fade-in duration-150"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-6xl bg-white rounded-2xl overflow-hidden shadow-2xl animate-in zoom-in-95 fade-in duration-150"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.2 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-6xl bg-white rounded-2xl overflow-hidden shadow-2xl"
-            >
-              <div className="flex items-center justify-between gap-4 px-5 py-3 bg-slate-50 border-b border-slate-200">
-                <p className="text-xs sm:text-sm font-medium text-slate-700 truncate">
-                  {lightbox.caption}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setLightbox(null)}
-                  aria-label="Close screenshot preview"
-                  className="shrink-0 p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-colors"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
-              <div className="max-h-[82vh] overflow-auto bg-slate-100">
-                <img
-                  src={lightbox.src}
-                  width={lightbox.width}
-                  height={lightbox.height}
-                  alt={lightbox.alt}
-                  className="w-full h-auto block"
-                />
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <div className="flex items-center justify-between gap-4 px-5 py-3 bg-slate-50 border-b border-slate-200">
+              <p className="text-xs sm:text-sm font-medium text-slate-700 truncate">
+                {lightbox.caption}
+              </p>
+              <button
+                type="button"
+                onClick={() => setLightbox(null)}
+                aria-label="Close screenshot preview"
+                className="shrink-0 p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-colors"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="max-h-[82vh] overflow-auto bg-slate-100">
+              <img
+                src={lightbox.src}
+                width={lightbox.width}
+                height={lightbox.height}
+                alt={lightbox.alt}
+                className="w-full h-auto block"
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

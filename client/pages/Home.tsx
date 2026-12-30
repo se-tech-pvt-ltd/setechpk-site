@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import {
   ArrowRight,
   Bot,
@@ -21,11 +20,6 @@ import { StructuredData } from "@/components/StructuredData";
 import { SEO } from "@/components/SEO";
 
 export default function Home() {
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 18 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-  };
-
   return (
     <div className="overflow-x-hidden">
       <SEO
@@ -43,7 +37,7 @@ export default function Home() {
 
         <div className="container-width relative z-10">
           <div className="max-w-3xl mx-auto text-center space-y-5">
-            <motion.div initial={false} animate="visible" variants={fadeInUp}>
+            <div>
               <Badge
                 variant="outline"
                 className="border-primary/30 bg-white/80 text-primary px-3.5 py-1 text-xs font-semibold tracking-wide"
@@ -51,37 +45,22 @@ export default function Home() {
                 <Sparkles className="mr-1.5 h-3.5 w-3.5" />
                 AI Customer-Operations Product Suite
               </Badge>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              initial={false}
-              animate="visible"
-              variants={fadeInUp}
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08]"
-            >
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.08]">
               Omnichannel Contact Center &amp;{" "}
               <span className="text-gradient">Enterprise CRM</span>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={false}
-              animate="visible"
-              variants={fadeInUp}
-              className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed"
-            >
+            <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
               SE TECH builds two AI-native SaaS platforms that work as one suite:
               <strong className="font-semibold text-slate-900"> SETCONNEQ</strong> for Voice AI,
               IVR, WhatsApp &amp; chat — and
               <strong className="font-semibold text-slate-900"> SetCRM</strong> for KYC, accounts,
               cards, SLA complaints &amp; SetAI data querying.
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={false}
-              animate="visible"
-              variants={fadeInUp}
-              className="flex flex-wrap items-center justify-center gap-3 pt-2"
-            >
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <Button size="lg" className="rounded-full px-7 h-11 shadow-md shadow-primary/20" asChild>
                 <Link to="/contact">
                   Book a Product Demo <ArrowRight className="ml-2 h-4 w-4" />
@@ -95,7 +74,7 @@ export default function Home() {
               >
                 <Link to="/products">Explore Both Products</Link>
               </Button>
-            </motion.div>
+            </div>
 
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-3 text-xs sm:text-sm text-slate-500">
               <span className="inline-flex items-center gap-1.5">
@@ -111,12 +90,7 @@ export default function Home() {
           </div>
 
           {/* Dual Unified Product Preview */}
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="mt-10 lg:mt-14 max-w-5xl mx-auto"
-          >
+          <div className="mt-10 lg:mt-14 max-w-5xl mx-auto">
             <div className="rounded-2xl overflow-hidden bg-white border border-slate-200/90 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.2)]">
               <div className="flex items-center justify-between px-4 py-2.5 bg-slate-50 border-b border-slate-200/80">
                 <div className="flex items-center gap-1.5">
@@ -144,7 +118,7 @@ export default function Home() {
                 className="w-full h-auto block"
               />
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
