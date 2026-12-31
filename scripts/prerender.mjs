@@ -14,7 +14,9 @@ const orgNode = {
   "@type": "Organization",
   "@id": `${SITE_URL}/#organization`,
   name: "SE TECH (Pvt) Ltd",
+  legalName: "SE TECH (PRIVATE) LIMITED",
   alternateName: "SE TECH",
+  foundingDate: "2024",
   url: SITE_URL,
   logo: {
     "@type": "ImageObject",
@@ -28,6 +30,7 @@ const orgNode = {
   telephone: "+92-333-2413454",
   address: {
     "@type": "PostalAddress",
+    addressLocality: "Karachi",
     addressCountry: "PK",
   },
   areaServed: [
@@ -77,6 +80,7 @@ const setconneqNode = {
   applicationSubCategory: "Omnichannel Contact Center & ACD",
   operatingSystem: "Web Browser, Cloud, Private VPC, On-Premise",
   url: "https://setconneq.com",
+  sameAs: ["https://www.g2.com/products/setconneq/reviews"],
   description:
     "AI-powered omnichannel contact center uniting bilingual English & Urdu Voice AI agents over SIP with visual IVR Designer (en-US/ur-PK), ACD queues, HD call recording, Supervisor Listen/Whisper/Barge, official WhatsApp Business API, Web Chat, Email, Facebook, Instagram, and AI Interaction Ratings.",
   publisher: { "@id": `${SITE_URL}/#organization` },
@@ -98,6 +102,7 @@ const setcrmNode = {
   applicationSubCategory: "Banking & Enterprise CRM",
   operatingSystem: "Web Browser, Cloud, Private VPC, On-Premise",
   url: `${SITE_URL}/products/set-crm`,
+  sameAs: ["https://www.g2.com/products/setcrm/reviews"],
   description:
     "Enterprise CRM for banks, fintechs, AMCs, and compliance-driven operations featuring SetAI natural-language data querying, Customer 360° profiles, time-boxed KYC verification, accounts and cards controls, 4-level TAT complaint escalations, no-code workflows, and privacy-masked session replay audits.",
   publisher: { "@id": `${SITE_URL}/#organization` },

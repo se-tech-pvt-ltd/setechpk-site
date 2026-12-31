@@ -14,7 +14,9 @@ export function StructuredData() {
           "@type": "Organization",
           "@id": "https://setech.pk/#organization",
           name: "SE TECH (Pvt) Ltd",
+          legalName: "SE TECH (PRIVATE) LIMITED",
           alternateName: "SE TECH",
+          foundingDate: "2024",
           url: "https://setech.pk",
           logo: {
             "@type": "ImageObject",
@@ -28,6 +30,7 @@ export function StructuredData() {
           telephone: "+92-333-2413454",
           address: {
             "@type": "PostalAddress",
+            addressLocality: "Karachi",
             addressCountry: "PK",
           },
           sameAs: [
@@ -58,6 +61,7 @@ export function StructuredData() {
           applicationSubCategory: "Omnichannel Contact Center & ACD",
           operatingSystem: "Web Browser, Cloud, On-Premise",
           url: "https://setconneq.com",
+          sameAs: ["https://www.g2.com/products/setconneq/reviews"],
           description:
             "AI-powered omnichannel contact center uniting Voice AI agents, SIP trunks, visual IVR Designer (en-US/ur-PK), official WhatsApp Business API, Web Chat, Email, Facebook, Instagram, and AI Interaction Ratings.",
           publisher: { "@id": "https://setech.pk/#organization" },
@@ -77,6 +81,7 @@ export function StructuredData() {
           applicationSubCategory: "Banking & Enterprise CRM",
           operatingSystem: "Web Browser, Cloud, On-Premise",
           url: "https://setech.pk/products/set-crm",
+          sameAs: ["https://www.g2.com/products/setcrm/reviews"],
           description:
             "Enterprise CRM for banking, fintech, AMC, and compliance-driven operations featuring SetAI natural-language data querying, Customer 360° profiles, KYC verification, accounts and cards management, 4-level TAT complaint escalations, visual workflows, and privacy-masked session replay audits.",
           publisher: { "@id": "https://setech.pk/#organization" },
