@@ -648,6 +648,15 @@ async function run() {
   <meta name="apple-mobile-web-app-title" content="SE TECH" />
 
   ${assetTags}
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NL2EK6M3T3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NL2EK6M3T3');
+  </script>
 </head>
 
 <body>

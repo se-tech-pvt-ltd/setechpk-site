@@ -93,6 +93,11 @@ export default function Contact() {
       }
 
       setStatus("sent");
+      const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+      gtag?.("event", "generate_lead", {
+        form_name: "demo_request",
+        source: "setech.pk/contact",
+      });
     } catch (err) {
       const subject = encodeURIComponent("SE TECH Demo Request");
       const body = encodeURIComponent(formattedSummary);
